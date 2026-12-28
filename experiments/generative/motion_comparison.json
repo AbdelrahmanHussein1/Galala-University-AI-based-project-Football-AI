@@ -1,0 +1,106 @@
+{
+  "sample_count": 16,
+  "metrics": {
+    "reference_test_windows": {
+      "num_samples": 16,
+      "nearest_train_rms_mean": 1.7177456617355347,
+      "nearest_train_rms_min": 0.9877269268035889,
+      "pairwise_rms_mean": 2.4065747261047363,
+      "bone_length_deviation_m": 0.0012998003512620926,
+      "feet_below_ground_fraction": 0.0,
+      "low_foot_frame_pairs": 119,
+      "low_foot_horizontal_motion_m_per_frame": 0.013375029899179935
+    },
+    "experiments/generative/vae_seed5/generated_windows.npz": {
+      "num_samples": 16,
+      "nearest_train_rms_mean": 0.4203052520751953,
+      "nearest_train_rms_min": 0.18792320787906647,
+      "pairwise_rms_mean": 0.35238564014434814,
+      "bone_length_deviation_m": 0.008576379157602787,
+      "feet_below_ground_fraction": 0.0,
+      "low_foot_frame_pairs": 89,
+      "low_foot_horizontal_motion_m_per_frame": 0.016931964084506035
+    },
+    "experiments/generative/vae_seed6/generated_windows.npz": {
+      "num_samples": 16,
+      "nearest_train_rms_mean": 0.41794097423553467,
+      "nearest_train_rms_min": 0.25633639097213745,
+      "pairwise_rms_mean": 0.298649400472641,
+      "bone_length_deviation_m": 0.008946146816015244,
+      "feet_below_ground_fraction": 0.0,
+      "low_foot_frame_pairs": 82,
+      "low_foot_horizontal_motion_m_per_frame": 0.018638715147972107
+    },
+    "experiments/generative/vae_seed7/generated_windows.npz": {
+      "num_samples": 16,
+      "nearest_train_rms_mean": 0.4415421485900879,
+      "nearest_train_rms_min": 0.25807055830955505,
+      "pairwise_rms_mean": 0.37395790219306946,
+      "bone_length_deviation_m": 0.008426142856478691,
+      "feet_below_ground_fraction": 0.0,
+      "low_foot_frame_pairs": 81,
+      "low_foot_horizontal_motion_m_per_frame": 0.016961200162768364
+    },
+    "experiments/generative/gan_seed1/generated_windows.npz": {
+      "num_samples": 16,
+      "nearest_train_rms_mean": 0.42443132400512695,
+      "nearest_train_rms_min": 0.3623800277709961,
+      "pairwise_rms_mean": 0.3180607259273529,
+      "bone_length_deviation_m": 0.02243294194340706,
+      "feet_below_ground_fraction": 0.0,
+      "low_foot_frame_pairs": 41,
+      "low_foot_horizontal_motion_m_per_frame": 0.07863523066043854
+    },
+    "experiments/generative/gan_seed2/generated_windows.npz": {
+      "num_samples": 16,
+      "nearest_train_rms_mean": 0.37220072746276855,
+      "nearest_train_rms_min": 0.27602311968803406,
+      "pairwise_rms_mean": 0.3047049343585968,
+      "bone_length_deviation_m": 0.02472017891705036,
+      "feet_below_ground_fraction": 0.0,
+      "low_foot_frame_pairs": 130,
+      "low_foot_horizontal_motion_m_per_frame": 0.06357741355895996
+    },
+    "experiments/generative/gan_seed3/generated_windows.npz": {
+      "num_samples": 16,
+      "nearest_train_rms_mean": 0.40458667278289795,
+      "nearest_train_rms_min": 0.3155876398086548,
+      "pairwise_rms_mean": 0.423191636800766,
+      "bone_length_deviation_m": 0.02210567146539688,
+      "feet_below_ground_fraction": 0.0,
+      "low_foot_frame_pairs": 130,
+      "low_foot_horizontal_motion_m_per_frame": 0.07134793698787689
+    },
+    "experiments/generative/diffusion_seed1/generated_windows.npz": {
+      "num_samples": 16,
+      "nearest_train_rms_mean": 13.588220596313477,
+      "nearest_train_rms_min": 12.329850196838379,
+      "pairwise_rms_mean": 17.938562393188477,
+      "bone_length_deviation_m": 3.3729772567749023,
+      "feet_below_ground_fraction": 0.37109375,
+      "low_foot_frame_pairs": 47,
+      "low_foot_horizontal_motion_m_per_frame": 3.8639976978302
+    },
+    "experiments/generative/diffusion_seed2/generated_windows.npz": {
+      "num_samples": 16,
+      "nearest_train_rms_mean": 13.519535064697266,
+      "nearest_train_rms_min": 12.454626083374023,
+      "pairwise_rms_mean": 17.735254287719727,
+      "bone_length_deviation_m": 3.3535330295562744,
+      "feet_below_ground_fraction": 0.4375,
+      "low_foot_frame_pairs": 44,
+      "low_foot_horizontal_motion_m_per_frame": 4.320764541625977
+    },
+    "experiments/generative/diffusion_seed3/generated_windows.npz": {
+      "num_samples": 16,
+      "nearest_train_rms_mean": 13.457090377807617,
+      "nearest_train_rms_min": 12.762325286865234,
+      "pairwise_rms_mean": 17.86547088623047,
+      "bone_length_deviation_m": 3.278984546661377,
+      "feet_below_ground_fraction": 0.48828125,
+      "low_foot_frame_pairs": 66,
+      "low_foot_horizontal_motion_m_per_frame": 4.21153450012207
+    }
+  },
+  "limitations": "Diagnostic only. Training-reference distances, skeleton-proxy lengths, and low-foot motion are not physical realism, real contact, perceptual quality or memorization proofs. Test windows overlap within clips."
+}

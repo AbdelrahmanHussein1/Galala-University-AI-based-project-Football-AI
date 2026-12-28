@@ -1,0 +1,149 @@
+Per-kick diagnostics, full flow (FlowKick on, motor_kick_flow_v1) vs v6 (FlowKick off, motor_kick_match_v6); FlowOut on in both; 8 matches each at 4x.
+Kicks: flow 88 (37 passes, 51 shots), v6 105 (50 passes, 55 shots)
+
+====================================================================================================
+PASSES (pass==1)
+  flow: n=37
+    touched rate            97.3% (36/37)
+    mean score (all kicks) 0.61   (touched only 0.62, measured only 0.62)
+    score >= 0.5           73.0% (27/37)   (the pass 'good' rate)
+    measured kicks         36   mean asked 7.53 m/s
+    outSpeed               mean 4.85   median 5.38 m/s
+    speed ratio out/asked  mean 0.65   median 0.72
+    |angle error| deg      mean 3.1   median 1.8   (n=34, ball left)
+    |angle| > 10 deg         8.8% (3/34)
+    out > 1.25 x asked       0.0% (0/36)
+    out < 0.75 x asked      58.3% (21/36)
+    walk-in share          100.0% (37/37)
+    first part is a foot   100.0% (36/36)   (measured kicks)
+    player speed at touch  mean 1.59 m/s   (n=36)
+    dist to kick spot @touch mean 0.23 m   (n=36)
+    -- misses (score < 0.5):  27.0% (10/37)
+       never touched 1, touched but not measured 0, first touch not a foot 0, foot-measured 9
+       end reason of misses: touched-early-end 9, abandoned-ball-moved 1
+       foot-measured misses with the ball moving: 7; mean accuracy term 0.82, mean power term 0.39
+       the smaller term is direction in  14.3% (1/7), speed in  85.7% (6/7)
+       direction off >10 deg  42.9% (3/7); too slow (<0.75x) 100.0% (7/7); too fast (>1.25x)   0.0% (0/7)
+       median |angle| 2.4 deg, median speed ratio 0.46
+       foot touches where the ball did not leave at the measuring instant: 2
+  v6  : n=50
+    touched rate           100.0% (50/50)
+    mean score (all kicks) 0.83   (touched only 0.83, measured only 0.83)
+    score >= 0.5           94.0% (47/50)   (the pass 'good' rate)
+    measured kicks         50   mean asked 7.64 m/s
+    outSpeed               mean 7.84   median 8.09 m/s
+    speed ratio out/asked  mean 1.04   median 1.08
+    |angle error| deg      mean 2.8   median 2.5   (n=50, ball left)
+    |angle| > 10 deg         2.0% (1/50)
+    out > 1.25 x asked       2.0% (1/50)
+    out < 0.75 x asked       8.0% (4/50)
+    walk-in share          100.0% (50/50)
+    first part is a foot    98.0% (49/50)   (measured kicks)
+    player speed at touch  mean 1.56 m/s   (n=50)
+    dist to kick spot @touch mean 0.18 m   (n=50)
+    -- misses (score < 0.5):   6.0% (3/50)
+       never touched 0, touched but not measured 0, first touch not a foot 1, foot-measured 2
+       end reason of misses: touched-early-end 3
+       foot-measured misses with the ball moving: 2; mean accuracy term 0.73, mean power term 0.42
+       the smaller term is direction in   0.0% (0/2), speed in 100.0% (2/2)
+       direction off >10 deg  50.0% (1/2); too slow (<0.75x) 100.0% (2/2); too fast (>1.25x)   0.0% (0/2)
+       median |angle| 12.3 deg, median speed ratio 0.42
+
+====================================================================================================
+SHOTS (pass==0)
+  flow: n=51
+    touched rate            94.1% (48/51)
+    mean score (all kicks) 0.59   (touched only 0.62, measured only 0.62)
+    score >= 0.5           70.6% (36/51)   (the pass 'good' rate)
+    measured kicks         48   mean asked 7.00 m/s
+    outSpeed               mean 5.32   median 6.54 m/s
+    speed ratio out/asked  mean 0.76   median 0.93
+    |angle error| deg      mean 8.9   median 5.0   (n=43, ball left)
+    |angle| > 10 deg        30.2% (13/43)
+    out > 1.25 x asked       0.0% (0/48)
+    out < 0.75 x asked      33.3% (16/48)
+    walk-in share          100.0% (51/51)
+    first part is a foot   100.0% (48/48)   (measured kicks)
+    player speed at touch  mean 1.41 m/s   (n=48)
+    dist to kick spot @touch mean 0.61 m   (n=48)
+    -- misses (score < 0.5):  29.4% (15/51)
+       never touched 3, touched but not measured 0, first touch not a foot 0, foot-measured 12
+       end reason of misses: touched-early-end 12, abandoned-ball-moved 1, fell 1, no-touch-3.5s 1
+       foot-measured misses with the ball moving: 5; mean accuracy term 0.73, mean power term 0.49
+       the smaller term is direction in  20.0% (1/5), speed in  80.0% (4/5)
+       direction off >10 deg  60.0% (3/5); too slow (<0.75x)  80.0% (4/5); too fast (>1.25x)   0.0% (0/5)
+       median |angle| 13.3 deg, median speed ratio 0.36
+       foot touches where the ball did not leave at the measuring instant: 7
+  v6  : n=55
+    touched rate           100.0% (55/55)
+    mean score (all kicks) 0.59   (touched only 0.59, measured only 0.59)
+    score >= 0.5           65.5% (36/55)   (the pass 'good' rate)
+    measured kicks         55   mean asked 7.00 m/s
+    outSpeed               mean 5.59   median 6.36 m/s
+    speed ratio out/asked  mean 0.80   median 0.91
+    |angle error| deg      mean 15.9   median 6.4   (n=54, ball left)
+    |angle| > 10 deg        33.3% (18/54)
+    out > 1.25 x asked       0.0% (0/55)
+    out < 0.75 x asked      38.2% (21/55)
+    walk-in share          100.0% (55/55)
+    first part is a foot    98.2% (54/55)   (measured kicks)
+    player speed at touch  mean 1.39 m/s   (n=55)
+    dist to kick spot @touch mean 0.27 m   (n=55)
+    -- misses (score < 0.5):  34.5% (19/55)
+       never touched 0, touched but not measured 0, first touch not a foot 1, foot-measured 18
+       end reason of misses: touched-early-end 19
+       foot-measured misses with the ball moving: 17; mean accuracy term 0.40, mean power term 0.60
+       the smaller term is direction in  70.6% (12/17), speed in  29.4% (5/17)
+       direction off >10 deg  82.4% (14/17); too slow (<0.75x)  70.6% (12/17); too fast (>1.25x)   0.0% (0/17)
+       median |angle| 27.7 deg, median speed ratio 0.56
+       foot touches where the ball did not leave at the measuring instant: 1
+
+====================================================================================================
+ALL KICKS
+  flow: n=88
+    touched rate            95.5% (84/88)
+    mean score (all kicks) 0.60   (touched only 0.62, measured only 0.62)
+    score >= 0.5           71.6% (63/88)   (the pass 'good' rate)
+    measured kicks         84   mean asked 7.23 m/s
+    outSpeed               mean 5.12   median 5.93 m/s
+    speed ratio out/asked  mean 0.71   median 0.81
+    |angle error| deg      mean 6.3   median 2.9   (n=77, ball left)
+    |angle| > 10 deg        20.8% (16/77)
+    out > 1.25 x asked       0.0% (0/84)
+    out < 0.75 x asked      44.0% (37/84)
+    walk-in share          100.0% (88/88)
+    first part is a foot   100.0% (84/84)   (measured kicks)
+    player speed at touch  mean 1.49 m/s   (n=84)
+    dist to kick spot @touch mean 0.45 m   (n=84)
+    -- misses (score < 0.5):  28.4% (25/88)
+       never touched 4, touched but not measured 0, first touch not a foot 0, foot-measured 21
+       end reason of misses: touched-early-end 21, abandoned-ball-moved 2, fell 1, no-touch-3.5s 1
+       foot-measured misses with the ball moving: 12; mean accuracy term 0.78, mean power term 0.43
+       the smaller term is direction in  16.7% (2/12), speed in  83.3% (10/12)
+       direction off >10 deg  50.0% (6/12); too slow (<0.75x)  91.7% (11/12); too fast (>1.25x)   0.0% (0/12)
+       median |angle| 9.7 deg, median speed ratio 0.45
+       foot touches where the ball did not leave at the measuring instant: 9
+  v6  : n=105
+    touched rate           100.0% (105/105)
+    mean score (all kicks) 0.71   (touched only 0.71, measured only 0.71)
+    score >= 0.5           79.0% (83/105)   (the pass 'good' rate)
+    measured kicks         105   mean asked 7.30 m/s
+    outSpeed               mean 6.66   median 7.31 m/s
+    speed ratio out/asked  mean 0.91   median 1.01
+    |angle error| deg      mean 9.6   median 3.5   (n=104, ball left)
+    |angle| > 10 deg        18.3% (19/104)
+    out > 1.25 x asked       1.0% (1/105)
+    out < 0.75 x asked      23.8% (25/105)
+    walk-in share          100.0% (105/105)
+    first part is a foot    98.1% (103/105)   (measured kicks)
+    player speed at touch  mean 1.47 m/s   (n=105)
+    dist to kick spot @touch mean 0.23 m   (n=105)
+    -- misses (score < 0.5):  21.0% (22/105)
+       never touched 0, touched but not measured 0, first touch not a foot 2, foot-measured 20
+       end reason of misses: touched-early-end 22
+       foot-measured misses with the ball moving: 19; mean accuracy term 0.44, mean power term 0.58
+       the smaller term is direction in  63.2% (12/19), speed in  36.8% (7/19)
+       direction off >10 deg  78.9% (15/19); too slow (<0.75x)  73.7% (14/19); too fast (>1.25x)   0.0% (0/19)
+       median |angle| 22.3 deg, median speed ratio 0.56
+       foot touches where the ball did not leave at the measuring instant: 1
+

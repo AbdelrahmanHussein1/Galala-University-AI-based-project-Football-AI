@@ -1,0 +1,27 @@
+# Offline motion diffusion baseline (DDPM, epsilon-prediction MLP).
+# Data, split and normalization settings are identical to vae.yaml (a test enforces this).
+motion_dir: UnityProject/Assets/Characters/Footballer/Motions
+split:
+  train: [Idle, Walk, Jog]
+  validation: [Stop]
+  test: [Pass, Shot]
+frame_rate: 30
+segments: 14
+window: 8
+stride: 4
+std_floor: 0.05
+# Diffusion schedule: linear betas; alpha_bar_T must be small so x_T is close to N(0, I).
+timesteps: 100
+beta_start: 0.0001
+beta_end: 0.1
+# Bound the predicted clean sample during reverse diffusion for numerical stability.
+# This limits runaway values; it is not a joint constraint or evidence of realism.
+clip_denoised: 3.0
+# Denoiser and optimisation
+hidden_dim: 256
+time_dim: 32
+batch_size: 32
+learning_rate: 0.001
+epochs: 60
+num_generated: 16
+balanced_sampling: true

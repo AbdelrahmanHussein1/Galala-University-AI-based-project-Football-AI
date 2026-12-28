@@ -1,0 +1,37 @@
+# Motor skills, step 2: from the walking network, add jogging and running (commanded speeds up to 6 m/s).
+# Scene: Assets/Scenes/MotorSkills.unity (16 humanoids). Reward and falls: Assets/Scripts/Motor/HumanoidAgent.cs.
+#   .venv\Scripts\python.exe training\ppo_trainer.py config\motor_run.yaml --run-id motor_run_seed1 --seed 1 --init results\motor_walk_seed1\checkpoint.pt
+# Hyperparameters follow ML-Agents' Walker example (the standard benchmark for learned walking): bigger networks,
+# bigger batches and a longer horizon than the football policy, because balance depends on many joints at once.
+behaviors:
+  Humanoid:
+    trainer_type: ppo
+    hyperparameters:
+      batch_size: 2048
+      buffer_size: 20480
+      learning_rate: 0.0003
+      beta: 0.005
+      epsilon: 0.2
+      lambd: 0.95
+      num_epoch: 3
+      learning_rate_schedule: linear
+      ratio: per_dimension    # our trainer only: clip each of the 42 actions on its own, as ML-Agents does (docs/PPO_TRAINER.md)
+    network_settings:
+      normalize: true         # running observation normalization, as in ML-Agents' Walker
+      hidden_units: 256
+      num_layers: 3
+    reward_signals:
+      extrinsic:
+        gamma: 0.995          # balance needs a longer view than football decisions: 0.995^25 = 0.88 per second
+        strength: 1.0
+    max_steps: 20000000
+    time_horizon: 1000
+    summary_freq: 50000
+    checkpoint_interval: 500000
+
+environment_parameters:
+  motor_imitation: 0.0        # no running clip: free running, starting from the imitation-trained walker
+  motor_max_speed: 6.0        # commanded speeds: 0 (stand), walk 0.5-2, jog about 3, run up to 6 m/s
+  motor_stand_chance: 0.15
+  motor_fall_penalty: 1.0     # falling: -1 and the episode ends
+  motor_energy_cost: 0.002    # small cost on large joint targets: discourages flailing

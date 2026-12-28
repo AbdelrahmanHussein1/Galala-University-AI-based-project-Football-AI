@@ -1,0 +1,1205 @@
+{
+ "group": "dqn",
+ "runs": [
+  "dqn_seed1",
+  "dqn_seed2",
+  "dqn_seed3"
+ ],
+ "eval_config": {
+  "seed_start": 900000000,
+  "n_matches": 200,
+  "match_seconds": 45,
+  "score_limit": 3,
+  "opponents": [
+   "scripted",
+   "random"
+  ]
+ },
+ "table": {
+  "always_shoot": {
+   "n_trained_seeds": 3,
+   "per_seed_goal_diff": [
+    -0.955,
+    -0.19,
+    -0.23
+   ],
+   "per_seed_improvement_over_scripted": [
+    -0.655,
+    0.11,
+    0.07
+   ],
+   "pooled_improvement": {
+    "mean": -0.15833333333333335,
+    "ci95": [
+     -0.6483333333333333,
+     0.18166666666666667
+    ]
+   },
+   "pooled_goal_diff": {
+    "mean": -0.4583333333333333,
+    "ci95": [
+     -0.96,
+     -0.16166666666666665
+    ]
+   },
+   "W_D_L_per_seed": [
+    [
+     13,
+     83,
+     104
+    ],
+    [
+     50,
+     82,
+     68
+    ],
+    [
+     3,
+     147,
+     50
+    ]
+   ],
+   "illegal_actions": 0
+  },
+  "park_the_bus": {
+   "n_trained_seeds": 3,
+   "per_seed_goal_diff": [
+    0.19,
+    0.13,
+    0.435
+   ],
+   "per_seed_improvement_over_scripted": [
+    -0.25,
+    -0.31,
+    -0.005
+   ],
+   "pooled_improvement": {
+    "mean": -0.18833333333333335,
+    "ci95": [
+     -0.375,
+     0.023375000000000163
+    ]
+   },
+   "pooled_goal_diff": {
+    "mean": 0.25166666666666665,
+    "ci95": [
+     0.11166666666666668,
+     0.4266666666666667
+    ]
+   },
+   "W_D_L_per_seed": [
+    [
+     61,
+     125,
+     14
+    ],
+    [
+     51,
+     125,
+     24
+    ],
+    [
+     55,
+     130,
+     15
+    ]
+   ],
+   "illegal_actions": 0
+  },
+  "random": {
+   "n_trained_seeds": 3,
+   "per_seed_goal_diff": [
+    1.185,
+    1.81,
+    1.28
+   ],
+   "per_seed_improvement_over_scripted": [
+    -0.35,
+    0.275,
+    -0.255
+   ],
+   "pooled_improvement": {
+    "mean": -0.10999999999999999,
+    "ci95": [
+     -0.40837500000000004,
+     0.25
+    ]
+   },
+   "pooled_goal_diff": {
+    "mean": 1.425,
+    "ci95": [
+     1.1500000000000001,
+     1.7850833333333338
+    ]
+   },
+   "W_D_L_per_seed": [
+    [
+     143,
+     35,
+     22
+    ],
+    [
+     172,
+     24,
+     4
+    ],
+    [
+     155,
+     31,
+     14
+    ]
+   ],
+   "illegal_actions": 0
+  },
+  "scripted": {
+   "n_trained_seeds": 3,
+   "per_seed_goal_diff": [
+    1.2,
+    1.485,
+    0.745
+   ],
+   "per_seed_improvement_over_scripted": [
+    1.11,
+    1.395,
+    0.655
+   ],
+   "pooled_improvement": {
+    "mean": 1.0533333333333335,
+    "ci95": [
+     0.6799583333333334,
+     1.4116666666666668
+    ]
+   },
+   "pooled_goal_diff": {
+    "mean": 1.1433333333333333,
+    "ci95": [
+     0.7683333333333334,
+     1.4716666666666667
+    ]
+   },
+   "W_D_L_per_seed": [
+    [
+     150,
+     41,
+     9
+    ],
+    [
+     180,
+     12,
+     8
+    ],
+    [
+     118,
+     49,
+     33
+    ]
+   ],
+   "illegal_actions": 0
+  }
+ },
+ "promotion": {
+  "ci_above_zero_vs_scripted": true,
+  "all_seeds_positive": true,
+  "no_heldout_collapse": false,
+  "collapsed_against": [
+   "always_shoot"
+  ],
+  "zero_illegal": true,
+  "promote": false
+ },
+ "per_run": [
+  {
+   "run_id": "dqn_seed1",
+   "matchups": {
+    "scripted": {
+     "summary": {
+      "label": "dqn_seed1 vs scripted",
+      "n_matches": 200,
+      "W": 150,
+      "D": 41,
+      "L": 9,
+      "win_rate": 0.75,
+      "win_rate_ci95": [
+       0.6856577652038048,
+       0.8049192318370347
+      ],
+      "non_loss_rate": 0.955,
+      "non_loss_ci95": [
+       0.9167024063390322,
+       0.9761477282752958
+      ],
+      "goal_diff_mean": 1.2,
+      "goal_diff_ci95": [
+       1.05,
+       1.345
+      ],
+      "goals_for_per_match": 1.985,
+      "goals_against_per_match": 0.785,
+      "passes_completed": 1,
+      "passes_attempted": 3,
+      "pass_completion": 0.3333333333333333,
+      "pass_completion_ci95": [
+       0.0614903152761605,
+       0.7923450448735121
+      ],
+      "shots": 739,
+      "shots_on_target": 569,
+      "turnovers_per_match": 2.88,
+      "illegal_actions": 0
+     },
+     "scripted_baseline": {
+      "label": "scripted vs scripted",
+      "n_matches": 200,
+      "W": 101,
+      "D": 7,
+      "L": 92,
+      "win_rate": 0.505,
+      "win_rate_ci95": [
+       0.4362687594824017,
+       0.5735427804584151
+      ],
+      "non_loss_rate": 0.54,
+      "non_loss_ci95": [
+       0.4708216309361468,
+       0.6076706885903875
+      ],
+      "goal_diff_mean": 0.09,
+      "goal_diff_ci95": [
+       -0.13,
+       0.31
+      ],
+      "goals_for_per_match": 2.265,
+      "goals_against_per_match": 2.175,
+      "passes_completed": 44,
+      "passes_attempted": 241,
+      "pass_completion": 0.1825726141078838,
+      "pass_completion_ci95": [
+       0.13890743768210706,
+       0.2361987534226725
+      ],
+      "shots": 947,
+      "shots_on_target": 742,
+      "turnovers_per_match": 4.805,
+      "illegal_actions": 0
+     },
+     "paired_vs_scripted": {
+      "metric": "goal_diff",
+      "mean_improvement": 1.11,
+      "ci95": [
+       0.86,
+       1.37
+      ],
+      "ci_excludes_zero": true,
+      "n_pairs": 200
+     }
+    },
+    "random": {
+     "summary": {
+      "label": "dqn_seed1 vs random",
+      "n_matches": 200,
+      "W": 143,
+      "D": 35,
+      "L": 22,
+      "win_rate": 0.715,
+      "win_rate_ci95": [
+       0.648845269187895,
+       0.773050948267227
+      ],
+      "non_loss_rate": 0.89,
+      "non_loss_ci95": [
+       0.8390720169908702,
+       0.9262280983928396
+      ],
+      "goal_diff_mean": 1.185,
+      "goal_diff_ci95": [
+       1.005,
+       1.37
+      ],
+      "goals_for_per_match": 2.165,
+      "goals_against_per_match": 0.98,
+      "passes_completed": 5,
+      "passes_attempted": 8,
+      "pass_completion": 0.625,
+      "pass_completion_ci95": [
+       0.30573785458380187,
+       0.863158240538479
+      ],
+      "shots": 725,
+      "shots_on_target": 541,
+      "turnovers_per_match": 2.345,
+      "illegal_actions": 0
+     },
+     "scripted_baseline": {
+      "label": "scripted vs random",
+      "n_matches": 200,
+      "W": 163,
+      "D": 16,
+      "L": 21,
+      "win_rate": 0.815,
+      "win_rate_ci95": [
+       0.7554281794988185,
+       0.8626988367726394
+      ],
+      "non_loss_rate": 0.895,
+      "non_loss_ci95": [
+       0.8448186177864638,
+       0.9302930375380627
+      ],
+      "goal_diff_mean": 1.535,
+      "goal_diff_ci95": [
+       1.345,
+       1.725
+      ],
+      "goals_for_per_match": 2.61,
+      "goals_against_per_match": 1.075,
+      "passes_completed": 49,
+      "passes_attempted": 291,
+      "pass_completion": 0.16838487972508592,
+      "pass_completion_ci95": [
+       0.1297732303388277,
+       0.21563800064078986
+      ],
+      "shots": 843,
+      "shots_on_target": 667,
+      "turnovers_per_match": 2.775,
+      "illegal_actions": 0
+     },
+     "paired_vs_scripted": {
+      "metric": "goal_diff",
+      "mean_improvement": -0.35,
+      "ci95": [
+       -0.59,
+       -0.085
+      ],
+      "ci_excludes_zero": true,
+      "n_pairs": 200
+     }
+    },
+    "always_shoot": {
+     "summary": {
+      "label": "dqn_seed1 vs always_shoot",
+      "n_matches": 200,
+      "W": 13,
+      "D": 83,
+      "L": 104,
+      "win_rate": 0.065,
+      "win_rate_ci95": [
+       0.03837598764975976,
+       0.10802003749917945
+      ],
+      "non_loss_rate": 0.48,
+      "non_loss_ci95": [
+       0.4117904407948983,
+       0.5489633994418346
+      ],
+      "goal_diff_mean": -0.955,
+      "goal_diff_ci95": [
+       -1.14,
+       -0.765
+      ],
+      "goals_for_per_match": 0.395,
+      "goals_against_per_match": 1.35,
+      "passes_completed": 0,
+      "passes_attempted": 0,
+      "pass_completion": null,
+      "pass_completion_ci95": null,
+      "shots": 306,
+      "shots_on_target": 237,
+      "turnovers_per_match": 3.575,
+      "illegal_actions": 0
+     },
+     "scripted_baseline": {
+      "label": "scripted vs always_shoot",
+      "n_matches": 200,
+      "W": 58,
+      "D": 45,
+      "L": 97,
+      "win_rate": 0.29,
+      "win_rate_ci95": [
+       0.2315392689125782,
+       0.3563760535731166
+      ],
+      "non_loss_rate": 0.515,
+      "non_loss_ci95": [
+       0.44610724474630287,
+       0.5833273750761476
+      ],
+      "goal_diff_mean": -0.3,
+      "goal_diff_ci95": [
+       -0.5001249999999999,
+       -0.09
+      ],
+      "goals_for_per_match": 1.48,
+      "goals_against_per_match": 1.78,
+      "passes_completed": 92,
+      "passes_attempted": 718,
+      "pass_completion": 0.12813370473537605,
+      "pass_completion_ci95": [
+       0.10564931455407886,
+       0.15457619752502552
+      ],
+      "shots": 829,
+      "shots_on_target": 607,
+      "turnovers_per_match": 3.69,
+      "illegal_actions": 0
+     },
+     "paired_vs_scripted": {
+      "metric": "goal_diff",
+      "mean_improvement": -0.655,
+      "ci95": [
+       -0.91,
+       -0.405
+      ],
+      "ci_excludes_zero": true,
+      "n_pairs": 200
+     }
+    },
+    "park_the_bus": {
+     "summary": {
+      "label": "dqn_seed1 vs park_the_bus",
+      "n_matches": 200,
+      "W": 61,
+      "D": 125,
+      "L": 14,
+      "win_rate": 0.305,
+      "win_rate_ci95": [
+       0.24536314352669053,
+       0.3719867987814547
+      ],
+      "non_loss_rate": 0.93,
+      "non_loss_ci95": [
+       0.8859442178331628,
+       0.9578482170770813
+      ],
+      "goal_diff_mean": 0.19,
+      "goal_diff_ci95": [
+       0.09,
+       0.285
+      ],
+      "goals_for_per_match": 0.335,
+      "goals_against_per_match": 0.145,
+      "passes_completed": 0,
+      "passes_attempted": 0,
+      "pass_completion": null,
+      "pass_completion_ci95": null,
+      "shots": 109,
+      "shots_on_target": 91,
+      "turnovers_per_match": 0.92,
+      "illegal_actions": 0
+     },
+     "scripted_baseline": {
+      "label": "scripted vs park_the_bus",
+      "n_matches": 200,
+      "W": 108,
+      "D": 39,
+      "L": 53,
+      "win_rate": 0.54,
+      "win_rate_ci95": [
+       0.4708216309361468,
+       0.6076706885903875
+      ],
+      "non_loss_rate": 0.735,
+      "non_loss_ci95": [
+       0.6698229773344888,
+       0.7913193998839003
+      ],
+      "goal_diff_mean": 0.44,
+      "goal_diff_ci95": [
+       0.225,
+       0.6451250000000005
+      ],
+      "goals_for_per_match": 1.38,
+      "goals_against_per_match": 0.94,
+      "passes_completed": 43,
+      "passes_attempted": 479,
+      "pass_completion": 0.08977035490605428,
+      "pass_completion_ci95": [
+       0.06732879595694702,
+       0.11873967867324228
+      ],
+      "shots": 761,
+      "shots_on_target": 548,
+      "turnovers_per_match": 2.94,
+      "illegal_actions": 0
+     },
+     "paired_vs_scripted": {
+      "metric": "goal_diff",
+      "mean_improvement": -0.25,
+      "ci95": [
+       -0.47,
+       -0.02
+      ],
+      "ci_excludes_zero": true,
+      "n_pairs": 200
+     }
+    }
+   }
+  },
+  {
+   "run_id": "dqn_seed2",
+   "matchups": {
+    "scripted": {
+     "summary": {
+      "label": "dqn_seed2 vs scripted",
+      "n_matches": 200,
+      "W": 180,
+      "D": 12,
+      "L": 8,
+      "win_rate": 0.9,
+      "win_rate_ci95": [
+       0.8505931364369146,
+       0.9343300588284289
+      ],
+      "non_loss_rate": 0.96,
+      "non_loss_ci95": [
+       0.9230670617058012,
+       0.9795946128493436
+      ],
+      "goal_diff_mean": 1.485,
+      "goal_diff_ci95": [
+       1.345,
+       1.62
+      ],
+      "goals_for_per_match": 2.215,
+      "goals_against_per_match": 0.73,
+      "passes_completed": 4,
+      "passes_attempted": 4,
+      "pass_completion": 1.0,
+      "pass_completion_ci95": [
+       0.5100999795960008,
+       1.0
+      ],
+      "shots": 808,
+      "shots_on_target": 601,
+      "turnovers_per_match": 1.645,
+      "illegal_actions": 0
+     },
+     "scripted_baseline": {
+      "label": "scripted vs scripted",
+      "n_matches": 200,
+      "W": 101,
+      "D": 7,
+      "L": 92,
+      "win_rate": 0.505,
+      "win_rate_ci95": [
+       0.4362687594824017,
+       0.5735427804584151
+      ],
+      "non_loss_rate": 0.54,
+      "non_loss_ci95": [
+       0.4708216309361468,
+       0.6076706885903875
+      ],
+      "goal_diff_mean": 0.09,
+      "goal_diff_ci95": [
+       -0.13,
+       0.31
+      ],
+      "goals_for_per_match": 2.265,
+      "goals_against_per_match": 2.175,
+      "passes_completed": 44,
+      "passes_attempted": 241,
+      "pass_completion": 0.1825726141078838,
+      "pass_completion_ci95": [
+       0.13890743768210706,
+       0.2361987534226725
+      ],
+      "shots": 947,
+      "shots_on_target": 742,
+      "turnovers_per_match": 4.805,
+      "illegal_actions": 0
+     },
+     "paired_vs_scripted": {
+      "metric": "goal_diff",
+      "mean_improvement": 1.395,
+      "ci95": [
+       1.14,
+       1.655
+      ],
+      "ci_excludes_zero": true,
+      "n_pairs": 200
+     }
+    },
+    "random": {
+     "summary": {
+      "label": "dqn_seed2 vs random",
+      "n_matches": 200,
+      "W": 172,
+      "D": 24,
+      "L": 4,
+      "win_rate": 0.86,
+      "win_rate_ci95": [
+       0.8051000619915237,
+       0.9013308137472852
+      ],
+      "non_loss_rate": 0.98,
+      "non_loss_ci95": [
+       0.9497121344948062,
+       0.9921956998236058
+      ],
+      "goal_diff_mean": 1.81,
+      "goal_diff_ci95": [
+       1.655,
+       1.96
+      ],
+      "goals_for_per_match": 2.47,
+      "goals_against_per_match": 0.66,
+      "passes_completed": 14,
+      "passes_attempted": 42,
+      "pass_completion": 0.3333333333333333,
+      "pass_completion_ci95": [
+       0.2101228076197232,
+       0.4844777298833308
+      ],
+      "shots": 896,
+      "shots_on_target": 667,
+      "turnovers_per_match": 1.76,
+      "illegal_actions": 0
+     },
+     "scripted_baseline": {
+      "label": "scripted vs random",
+      "n_matches": 200,
+      "W": 163,
+      "D": 16,
+      "L": 21,
+      "win_rate": 0.815,
+      "win_rate_ci95": [
+       0.7554281794988185,
+       0.8626988367726394
+      ],
+      "non_loss_rate": 0.895,
+      "non_loss_ci95": [
+       0.8448186177864638,
+       0.9302930375380627
+      ],
+      "goal_diff_mean": 1.535,
+      "goal_diff_ci95": [
+       1.345,
+       1.725
+      ],
+      "goals_for_per_match": 2.61,
+      "goals_against_per_match": 1.075,
+      "passes_completed": 49,
+      "passes_attempted": 291,
+      "pass_completion": 0.16838487972508592,
+      "pass_completion_ci95": [
+       0.1297732303388277,
+       0.21563800064078986
+      ],
+      "shots": 843,
+      "shots_on_target": 667,
+      "turnovers_per_match": 2.775,
+      "illegal_actions": 0
+     },
+     "paired_vs_scripted": {
+      "metric": "goal_diff",
+      "mean_improvement": 0.275,
+      "ci95": [
+       0.035,
+       0.51
+      ],
+      "ci_excludes_zero": true,
+      "n_pairs": 200
+     }
+    },
+    "always_shoot": {
+     "summary": {
+      "label": "dqn_seed2 vs always_shoot",
+      "n_matches": 200,
+      "W": 50,
+      "D": 82,
+      "L": 68,
+      "win_rate": 0.25,
+      "win_rate_ci95": [
+       0.19508076816296532,
+       0.3143422347961952
+      ],
+      "non_loss_rate": 0.66,
+      "non_loss_ci95": [
+       0.5918836703220929,
+       0.7220856077840445
+      ],
+      "goal_diff_mean": -0.19,
+      "goal_diff_ci95": [
+       -0.33,
+       -0.05
+      ],
+      "goals_for_per_match": 0.77,
+      "goals_against_per_match": 0.96,
+      "passes_completed": 1,
+      "passes_attempted": 1,
+      "pass_completion": 1.0,
+      "pass_completion_ci95": [
+       0.20654329147389294,
+       1.0
+      ],
+      "shots": 662,
+      "shots_on_target": 425,
+      "turnovers_per_match": 3.355,
+      "illegal_actions": 0
+     },
+     "scripted_baseline": {
+      "label": "scripted vs always_shoot",
+      "n_matches": 200,
+      "W": 58,
+      "D": 45,
+      "L": 97,
+      "win_rate": 0.29,
+      "win_rate_ci95": [
+       0.2315392689125782,
+       0.3563760535731166
+      ],
+      "non_loss_rate": 0.515,
+      "non_loss_ci95": [
+       0.44610724474630287,
+       0.5833273750761476
+      ],
+      "goal_diff_mean": -0.3,
+      "goal_diff_ci95": [
+       -0.5001249999999999,
+       -0.09
+      ],
+      "goals_for_per_match": 1.48,
+      "goals_against_per_match": 1.78,
+      "passes_completed": 92,
+      "passes_attempted": 718,
+      "pass_completion": 0.12813370473537605,
+      "pass_completion_ci95": [
+       0.10564931455407886,
+       0.15457619752502552
+      ],
+      "shots": 829,
+      "shots_on_target": 607,
+      "turnovers_per_match": 3.69,
+      "illegal_actions": 0
+     },
+     "paired_vs_scripted": {
+      "metric": "goal_diff",
+      "mean_improvement": 0.11,
+      "ci95": [
+       -0.115,
+       0.33
+      ],
+      "ci_excludes_zero": false,
+      "n_pairs": 200
+     }
+    },
+    "park_the_bus": {
+     "summary": {
+      "label": "dqn_seed2 vs park_the_bus",
+      "n_matches": 200,
+      "W": 51,
+      "D": 125,
+      "L": 24,
+      "win_rate": 0.255,
+      "win_rate_ci95": [
+       0.19960402982802747,
+       0.3196305130719498
+      ],
+      "non_loss_rate": 0.88,
+      "non_loss_ci95": [
+       0.8276563857409517,
+       0.9180206497611246
+      ],
+      "goal_diff_mean": 0.13,
+      "goal_diff_ci95": [
+       0.02,
+       0.24
+      ],
+      "goals_for_per_match": 0.44,
+      "goals_against_per_match": 0.31,
+      "passes_completed": 0,
+      "passes_attempted": 1,
+      "pass_completion": 0.0,
+      "pass_completion_ci95": [
+       0.0,
+       0.7934567085261071
+      ],
+      "shots": 243,
+      "shots_on_target": 175,
+      "turnovers_per_match": 1.515,
+      "illegal_actions": 0
+     },
+     "scripted_baseline": {
+      "label": "scripted vs park_the_bus",
+      "n_matches": 200,
+      "W": 108,
+      "D": 39,
+      "L": 53,
+      "win_rate": 0.54,
+      "win_rate_ci95": [
+       0.4708216309361468,
+       0.6076706885903875
+      ],
+      "non_loss_rate": 0.735,
+      "non_loss_ci95": [
+       0.6698229773344888,
+       0.7913193998839003
+      ],
+      "goal_diff_mean": 0.44,
+      "goal_diff_ci95": [
+       0.225,
+       0.6451250000000005
+      ],
+      "goals_for_per_match": 1.38,
+      "goals_against_per_match": 0.94,
+      "passes_completed": 43,
+      "passes_attempted": 479,
+      "pass_completion": 0.08977035490605428,
+      "pass_completion_ci95": [
+       0.06732879595694702,
+       0.11873967867324228
+      ],
+      "shots": 761,
+      "shots_on_target": 548,
+      "turnovers_per_match": 2.94,
+      "illegal_actions": 0
+     },
+     "paired_vs_scripted": {
+      "metric": "goal_diff",
+      "mean_improvement": -0.31,
+      "ci95": [
+       -0.530125,
+       -0.075
+      ],
+      "ci_excludes_zero": true,
+      "n_pairs": 200
+     }
+    }
+   }
+  },
+  {
+   "run_id": "dqn_seed3",
+   "matchups": {
+    "scripted": {
+     "summary": {
+      "label": "dqn_seed3 vs scripted",
+      "n_matches": 200,
+      "W": 118,
+      "D": 49,
+      "L": 33,
+      "win_rate": 0.59,
+      "win_rate_ci95": [
+       0.5207633107255152,
+       0.655844408209187
+      ],
+      "non_loss_rate": 0.835,
+      "non_loss_ci95": [
+       0.7773410172613647,
+       0.8800321587733603
+      ],
+      "goal_diff_mean": 0.745,
+      "goal_diff_ci95": [
+       0.55,
+       0.935
+      ],
+      "goals_for_per_match": 1.79,
+      "goals_against_per_match": 1.045,
+      "passes_completed": 62,
+      "passes_attempted": 88,
+      "pass_completion": 0.7045454545454546,
+      "pass_completion_ci95": [
+       0.6022864710044152,
+       0.7896927628068425
+      ],
+      "shots": 796,
+      "shots_on_target": 614,
+      "turnovers_per_match": 2.615,
+      "illegal_actions": 0
+     },
+     "scripted_baseline": {
+      "label": "scripted vs scripted",
+      "n_matches": 200,
+      "W": 101,
+      "D": 7,
+      "L": 92,
+      "win_rate": 0.505,
+      "win_rate_ci95": [
+       0.4362687594824017,
+       0.5735427804584151
+      ],
+      "non_loss_rate": 0.54,
+      "non_loss_ci95": [
+       0.4708216309361468,
+       0.6076706885903875
+      ],
+      "goal_diff_mean": 0.09,
+      "goal_diff_ci95": [
+       -0.13,
+       0.31
+      ],
+      "goals_for_per_match": 2.265,
+      "goals_against_per_match": 2.175,
+      "passes_completed": 44,
+      "passes_attempted": 241,
+      "pass_completion": 0.1825726141078838,
+      "pass_completion_ci95": [
+       0.13890743768210706,
+       0.2361987534226725
+      ],
+      "shots": 947,
+      "shots_on_target": 742,
+      "turnovers_per_match": 4.805,
+      "illegal_actions": 0
+     },
+     "paired_vs_scripted": {
+      "metric": "goal_diff",
+      "mean_improvement": 0.655,
+      "ci95": [
+       0.385,
+       0.925
+      ],
+      "ci_excludes_zero": true,
+      "n_pairs": 200
+     }
+    },
+    "random": {
+     "summary": {
+      "label": "dqn_seed3 vs random",
+      "n_matches": 200,
+      "W": 155,
+      "D": 31,
+      "L": 14,
+      "win_rate": 0.775,
+      "win_rate_ci95": [
+       0.7122575346140798,
+       0.8273771621308439
+      ],
+      "non_loss_rate": 0.93,
+      "non_loss_ci95": [
+       0.8859442178331628,
+       0.9578482170770813
+      ],
+      "goal_diff_mean": 1.28,
+      "goal_diff_ci95": [
+       1.125,
+       1.4301250000000003
+      ],
+      "goals_for_per_match": 2.155,
+      "goals_against_per_match": 0.875,
+      "passes_completed": 66,
+      "passes_attempted": 126,
+      "pass_completion": 0.5238095238095238,
+      "pass_completion_ci95": [
+       0.43719565492558715,
+       0.6090144965204826
+      ],
+      "shots": 869,
+      "shots_on_target": 630,
+      "turnovers_per_match": 1.795,
+      "illegal_actions": 0
+     },
+     "scripted_baseline": {
+      "label": "scripted vs random",
+      "n_matches": 200,
+      "W": 163,
+      "D": 16,
+      "L": 21,
+      "win_rate": 0.815,
+      "win_rate_ci95": [
+       0.7554281794988185,
+       0.8626988367726394
+      ],
+      "non_loss_rate": 0.895,
+      "non_loss_ci95": [
+       0.8448186177864638,
+       0.9302930375380627
+      ],
+      "goal_diff_mean": 1.535,
+      "goal_diff_ci95": [
+       1.345,
+       1.725
+      ],
+      "goals_for_per_match": 2.61,
+      "goals_against_per_match": 1.075,
+      "passes_completed": 49,
+      "passes_attempted": 291,
+      "pass_completion": 0.16838487972508592,
+      "pass_completion_ci95": [
+       0.1297732303388277,
+       0.21563800064078986
+      ],
+      "shots": 843,
+      "shots_on_target": 667,
+      "turnovers_per_match": 2.775,
+      "illegal_actions": 0
+     },
+     "paired_vs_scripted": {
+      "metric": "goal_diff",
+      "mean_improvement": -0.255,
+      "ci95": [
+       -0.48,
+       -0.025
+      ],
+      "ci_excludes_zero": true,
+      "n_pairs": 200
+     }
+    },
+    "always_shoot": {
+     "summary": {
+      "label": "dqn_seed3 vs always_shoot",
+      "n_matches": 200,
+      "W": 3,
+      "D": 147,
+      "L": 50,
+      "win_rate": 0.015,
+      "win_rate_ci95": [
+       0.005114145184492387,
+       0.043166480556278884
+      ],
+      "non_loss_rate": 0.75,
+      "non_loss_ci95": [
+       0.6856577652038048,
+       0.8049192318370347
+      ],
+      "goal_diff_mean": -0.23,
+      "goal_diff_ci95": [
+       -0.295,
+       -0.165
+      ],
+      "goals_for_per_match": 0.085,
+      "goals_against_per_match": 0.315,
+      "passes_completed": 13,
+      "passes_attempted": 32,
+      "pass_completion": 0.40625,
+      "pass_completion_ci95": [
+       0.255194024803138,
+       0.5774027342701177
+      ],
+      "shots": 147,
+      "shots_on_target": 86,
+      "turnovers_per_match": 0.685,
+      "illegal_actions": 0
+     },
+     "scripted_baseline": {
+      "label": "scripted vs always_shoot",
+      "n_matches": 200,
+      "W": 58,
+      "D": 45,
+      "L": 97,
+      "win_rate": 0.29,
+      "win_rate_ci95": [
+       0.2315392689125782,
+       0.3563760535731166
+      ],
+      "non_loss_rate": 0.515,
+      "non_loss_ci95": [
+       0.44610724474630287,
+       0.5833273750761476
+      ],
+      "goal_diff_mean": -0.3,
+      "goal_diff_ci95": [
+       -0.5001249999999999,
+       -0.09
+      ],
+      "goals_for_per_match": 1.48,
+      "goals_against_per_match": 1.78,
+      "passes_completed": 92,
+      "passes_attempted": 718,
+      "pass_completion": 0.12813370473537605,
+      "pass_completion_ci95": [
+       0.10564931455407886,
+       0.15457619752502552
+      ],
+      "shots": 829,
+      "shots_on_target": 607,
+      "turnovers_per_match": 3.69,
+      "illegal_actions": 0
+     },
+     "paired_vs_scripted": {
+      "metric": "goal_diff",
+      "mean_improvement": 0.07,
+      "ci95": [
+       -0.145,
+       0.275
+      ],
+      "ci_excludes_zero": false,
+      "n_pairs": 200
+     }
+    },
+    "park_the_bus": {
+     "summary": {
+      "label": "dqn_seed3 vs park_the_bus",
+      "n_matches": 200,
+      "W": 55,
+      "D": 130,
+      "L": 15,
+      "win_rate": 0.275,
+      "win_rate_ci95": [
+       0.21779604313809775,
+       0.3406846595251467
+      ],
+      "non_loss_rate": 0.925,
+      "non_loss_ci95": [
+       0.8799554020266798,
+       0.9540254929427476
+      ],
+      "goal_diff_mean": 0.435,
+      "goal_diff_ci95": [
+       0.285,
+       0.59
+      ],
+      "goals_for_per_match": 0.615,
+      "goals_against_per_match": 0.18,
+      "passes_completed": 17,
+      "passes_attempted": 32,
+      "pass_completion": 0.53125,
+      "pass_completion_ci95": [
+       0.3644923793257382,
+       0.6913087009831766
+      ],
+      "shots": 347,
+      "shots_on_target": 260,
+      "turnovers_per_match": 1.445,
+      "illegal_actions": 0
+     },
+     "scripted_baseline": {
+      "label": "scripted vs park_the_bus",
+      "n_matches": 200,
+      "W": 108,
+      "D": 39,
+      "L": 53,
+      "win_rate": 0.54,
+      "win_rate_ci95": [
+       0.4708216309361468,
+       0.6076706885903875
+      ],
+      "non_loss_rate": 0.735,
+      "non_loss_ci95": [
+       0.6698229773344888,
+       0.7913193998839003
+      ],
+      "goal_diff_mean": 0.44,
+      "goal_diff_ci95": [
+       0.225,
+       0.6451250000000005
+      ],
+      "goals_for_per_match": 1.38,
+      "goals_against_per_match": 0.94,
+      "passes_completed": 43,
+      "passes_attempted": 479,
+      "pass_completion": 0.08977035490605428,
+      "pass_completion_ci95": [
+       0.06732879595694702,
+       0.11873967867324228
+      ],
+      "shots": 761,
+      "shots_on_target": 548,
+      "turnovers_per_match": 2.94,
+      "illegal_actions": 0
+     },
+     "paired_vs_scripted": {
+      "metric": "goal_diff",
+      "mean_improvement": -0.005,
+      "ci95": [
+       -0.255,
+       0.255
+      ],
+      "ci_excludes_zero": false,
+      "n_pairs": 200
+     }
+    }
+   }
+  }
+ ]
+}

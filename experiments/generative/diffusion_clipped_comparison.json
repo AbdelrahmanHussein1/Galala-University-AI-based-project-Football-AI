@@ -1,0 +1,46 @@
+{
+  "sample_count": 16,
+  "metrics": {
+    "reference_test_windows": {
+      "num_samples": 16,
+      "nearest_train_rms_mean": 1.7177456617355347,
+      "nearest_train_rms_min": 0.9877269268035889,
+      "pairwise_rms_mean": 2.4065747261047363,
+      "bone_length_deviation_m": 0.0012998003512620926,
+      "feet_below_ground_fraction": 0.0,
+      "low_foot_frame_pairs": 119,
+      "low_foot_horizontal_motion_m_per_frame": 0.013375029899179935
+    },
+    "experiments/generative/diffusion_clipped_seed4/generated_windows.npz": {
+      "num_samples": 16,
+      "nearest_train_rms_mean": 2.1803979873657227,
+      "nearest_train_rms_min": 2.1208884716033936,
+      "pairwise_rms_mean": 2.973965883255005,
+      "bone_length_deviation_m": 0.27768802642822266,
+      "feet_below_ground_fraction": 0.203125,
+      "low_foot_frame_pairs": 47,
+      "low_foot_horizontal_motion_m_per_frame": 0.6044338941574097
+    },
+    "experiments/generative/diffusion_clipped_seed5/generated_windows.npz": {
+      "num_samples": 16,
+      "nearest_train_rms_mean": 2.17289137840271,
+      "nearest_train_rms_min": 2.1257598400115967,
+      "pairwise_rms_mean": 2.9618539810180664,
+      "bone_length_deviation_m": 0.2862595021724701,
+      "feet_below_ground_fraction": 0.1953125,
+      "low_foot_frame_pairs": 58,
+      "low_foot_horizontal_motion_m_per_frame": 0.5191876888275146
+    },
+    "experiments/generative/diffusion_clipped_seed6/generated_windows.npz": {
+      "num_samples": 16,
+      "nearest_train_rms_mean": 2.1769630908966064,
+      "nearest_train_rms_min": 2.107867479324341,
+      "pairwise_rms_mean": 2.9581940174102783,
+      "bone_length_deviation_m": 0.28219857811927795,
+      "feet_below_ground_fraction": 0.1953125,
+      "low_foot_frame_pairs": 37,
+      "low_foot_horizontal_motion_m_per_frame": 0.49215516448020935
+    }
+  },
+  "limitations": "Diagnostic only. Training-reference distances, skeleton-proxy lengths, and low-foot motion are not physical realism, real contact, perceptual quality or memorization proofs. Test windows overlap within clips."
+}

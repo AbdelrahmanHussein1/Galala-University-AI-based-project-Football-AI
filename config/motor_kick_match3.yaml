@@ -1,0 +1,59 @@
+# Fine-tune the kicker for what the MATCH asks of it (docs/MOTOR_SKILLS.md, "Why kicks miss in a match"): every match kick is a walk-in and asks 6.7 to 10 m/s
+# (the pass clip), never a 14 to 17 m/s shot, while motor_kick_seed7 trained 27% shots and 40% non-walk-in starts. About 59% of match kicks move the ball (>= 2 m/s).
+# Round 3: continue motor_kick_match_v2 (training score still rising at 6M), 6M more steps, asked speed narrowed to 6-8 m/s (the match now asks 7):
+#   .venv/Scripts/python.exe training/ppo_trainer.py config/motor_kick_match3.yaml --run-id motor_kick_match_v3 --seed 1 --init results/motor_kick_match_v2/checkpoint.pt --time-scale 20
+behaviors:
+  HumanoidKick:
+    trainer_type: ppo
+    hyperparameters:
+      batch_size: 2048
+      buffer_size: 20480
+      learning_rate: 0.0001
+      beta: 0.005
+      epsilon: 0.2
+      lambd: 0.95
+      num_epoch: 3
+      learning_rate_schedule: constant
+      ratio: per_dimension
+    network_settings:
+      normalize: true
+      hidden_units: 256       # must match the walking network it starts from
+      num_layers: 3
+    reward_signals:
+      extrinsic:
+        gamma: 0.995
+        strength: 1.0
+    max_steps: 6000000
+    time_horizon: 1000
+    summary_freq: 50000
+    checkpoint_interval: 1000000
+
+environment_parameters:
+  kick_imitation: 0.05         # per physics step x the imitation reward of the pass / shot clip (0 = off); the ball is
+                               # then placed where the clip's foot strikes
+  kick_min_ball_speed: 6.0     # the asked ball speed, m/s: about 8 is a pass, 20 a shot
+  kick_max_ball_speed: 8.0     # the match only ever asks 6.7 to 10 m/s (every match kick uses the pass clip), not shots of 14 to 17
+  kick_ball_distance: 2.5      # the ball starts 0.6 to this many metres ahead
+  kick_spread: 25.0            # degrees: ball, target and starting heading vary this much
+  kick_target_distance: 15.0
+  kick_approach_weight: 1.0    # reward per metre gained toward the ball (x posture)
+  kick_reward: 10.0            # x accuracy x power, once, 0.2 s after a foot first touches the ball
+  kick_balance_weight: 0.1     # x BalanceReward per physics step for 1.5 s after the kick: posture x facing x
+                               # exp(-0.2 x speed^2), so staying up pays up to about 7. Before, this multiplied the
+                               # standing reward, about 0 right after a kick (it asks for speed 0 while the body
+                               # still moves at 1 to 1.5 m/s): seed1 (0.02) and seed2 (0.1) fell after every kick
+  kick_balance_time: 1.5
+  kick_fall_penalty: 1.0
+  motor_energy_cost: 0.002
+  kick_walk_in: 1.0            # share of episodes starting from a walk (the walk clip's pose, at walking speed) behind
+                               # the kick spot, as when the walker hands over in a match; the kick clip waits at its
+                               # start until the hips reach the spot (0 = off: every episode starts in the kick clip)
+  kick_walk_in_min: 0.3        # metres further back than the kick spot ... (1.5 to 4 m and 60 degrees: the kicker had
+  kick_walk_in_max: 1.2        # to learn to walk, and after 0.8M steps still stopped short: results/motor_kick_seed7_longwalk.
+  kick_walk_in_angle: 30.0     # The walker brings the player this close; the kicker learns the walk-to-kick transition)
+  kick_walk_in_min_speed: 1.0  # a walk-in must reach the kick spot by distance / this + slack seconds, or the episode
+  kick_walk_in_slack: 1.5      # ends; until it arrives it imitates the walk clip (the first seed7 run, imitating the
+                               # held kick frame, learned to stand still in it: results/motor_kick_seed7_frozen)
+  kick_miss_grace: 1.0         # the episode ends this many seconds after the kick clip's strike if the ball is untouched
+  kick_walk_in_approach_weight: 3.0  # reward per metre gained toward the ball while a walk-in walks to the kick spot
+                               # (1 there: seed7 at 0.5M walked a second, then stopped short, standing safe)

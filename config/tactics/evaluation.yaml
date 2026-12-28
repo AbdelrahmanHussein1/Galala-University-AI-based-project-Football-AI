@@ -1,0 +1,6 @@
+# Frozen final-test manifest: scenario seeds 900,000,000+ are never used for training/tuning.
+seed_start: 900000000
+n_matches: 200
+match_seconds: 45
+score_limit: 3
+opponents: [scripted, random]

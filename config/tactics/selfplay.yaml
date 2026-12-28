@@ -1,0 +1,21 @@
+# Tabular Q self-play against a versioned opponent pool (master plan M7).
+# Held-out opponents (always_shoot, park_the_bus) are NOT in the pool.
+algo: q_selfplay
+opponent: pool            # informational; opponents come from the pool below
+episodes: 4000
+eval_every: 500
+eval_matches: 40
+env:
+  match_seconds: 45
+  score_limit: 3
+  gamma: 0.99
+q:
+  alpha: 0.1
+  gamma: 0.99
+  eps0: 1.0
+  eps_decay: 0.995
+  eps_min: 0.02
+selfplay:
+  snapshot_every: 500     # frozen older versions kept in the pool
+  refresh_every: 100      # how often the frozen copy of "current" is refreshed
+  mixture: {current: 0.3, old: 0.3, scripted: 0.4}

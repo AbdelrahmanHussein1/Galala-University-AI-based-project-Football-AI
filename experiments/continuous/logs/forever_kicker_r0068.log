@@ -1,0 +1,8 @@
+Connected: HumanoidKick?team=0, 303 observations, 42 actions, 4 players
+Initialized from results\forever_kicker_r0065\checkpoint.pt
+Step    50,001       11 s  episodes  2066  reward  20.835  length   24.5  entropy  0.38  std 0.70  Kick/Speed ratio 0.930  Kick/Score 0.774  Kick/Score walk-in 0.774  Kick/Foot first 0.998  Kick/Ball speed 6.517  Kick/Fell walk-in 0.002  Kick/Kicked walk-in 0.988
+Step   100,034       23 s  episodes  2128  reward  21.015  length   24.5  entropy  0.38  std 0.70  Kick/Speed ratio 0.943  Kick/Score 0.783  Kick/Score walk-in 0.783  Kick/Foot first 1.000  Kick/Ball speed 6.596  Kick/Fell walk-in 0.003  Kick/Kicked walk-in 0.992
+Step   150,069       35 s  episodes  2122  reward  21.112  length   24.6  entropy  0.38  std 0.70  Kick/Speed ratio 0.935  Kick/Score 0.784  Kick/Score walk-in 0.784  Kick/Foot first 0.999  Kick/Ball speed 6.544  Kick/Fell walk-in 0.003  Kick/Kicked walk-in 0.995
+Step   200,019       47 s  episodes  2118  reward  21.331  length   24.6  entropy  0.38  std 0.70  Kick/Speed ratio 0.945  Kick/Score 0.796  Kick/Score walk-in 0.796  Kick/Foot first 1.000  Kick/Ball speed 6.609  Kick/Fell walk-in 0.003  Kick/Kicked walk-in 0.991
+Stopped by the supervisor.
+Saved checkpoint and HumanoidKick.onnx

@@ -1,0 +1,288 @@
+{
+  "n_cases": 30,
+  "answerable_source_and_phrase_recall_at_k": 0.6,
+  "unanswerable_abstention_rate": 1.0,
+  "correct_counts": {
+    "answerable": 12,
+    "unanswerable": 10
+  },
+  "limitations": "Small manually authored set, shared vocabulary and known sources; phrase/source matching does not verify semantic correctness. No LLM was tested.",
+  "cases": [
+    {
+      "question": "What is the pitch length?",
+      "unanswerable": false,
+      "pass": true,
+      "status": "ok",
+      "sources": [
+        "docs/OBSERVATIONS_AND_ACTIONS.md",
+        "docs/RULES.md",
+        "docs/CURRICULUM.md"
+      ]
+    },
+    {
+      "question": "How wide is the goal mouth?",
+      "unanswerable": false,
+      "pass": true,
+      "status": "ok",
+      "sources": [
+        "docs/RULES.md",
+        "docs/TRAINING_JOURNAL.md",
+        "docs/MOTOR_SKILLS.md"
+      ]
+    },
+    {
+      "question": "What radius does the ball have?",
+      "unanswerable": false,
+      "pass": true,
+      "status": "ok",
+      "sources": [
+        "docs/RULES.md",
+        "docs/AI_Football_Arena_Project_Guide.md",
+        "docs/TRAINING_JOURNAL.md"
+      ]
+    },
+    {
+      "question": "What direction does Blue attack?",
+      "unanswerable": false,
+      "pass": false,
+      "status": "ok",
+      "sources": [
+        "docs/AI_Football_Arena_Project_Guide.md"
+      ]
+    },
+    {
+      "question": "How long is a standard match?",
+      "unanswerable": false,
+      "pass": false,
+      "status": "ok",
+      "sources": [
+        "docs/MOTOR_SKILLS.md",
+        "docs/MOTOR_SKILLS.md",
+        "docs/TRAINING_JOURNAL.md"
+      ]
+    },
+    {
+      "question": "How many goals end the match?",
+      "unanswerable": false,
+      "pass": false,
+      "status": "ok",
+      "sources": [
+        "HANDOFF.md"
+      ]
+    },
+    {
+      "question": "Who kicks off after a goal?",
+      "unanswerable": false,
+      "pass": true,
+      "status": "ok",
+      "sources": [
+        "docs/RULES.md",
+        "docs/MOTOR_SKILLS.md",
+        "docs/MOTOR_SKILLS.md"
+      ]
+    },
+    {
+      "question": "Is a TimeLimit terminal or a truncation?",
+      "unanswerable": false,
+      "pass": true,
+      "status": "ok",
+      "sources": [
+        "docs/RULES.md",
+        "docs/OBSERVATIONS_AND_ACTIONS.md",
+        "docs/COURSE_CONCEPTS.md"
+      ]
+    },
+    {
+      "question": "How are kickoff positions seeded?",
+      "unanswerable": false,
+      "pass": true,
+      "status": "ok",
+      "sources": [
+        "docs/RULES.md",
+        "docs/AI_Football_Arena_Project_Guide.md"
+      ]
+    },
+    {
+      "question": "How many observations are in the football vector?",
+      "unanswerable": false,
+      "pass": false,
+      "status": "ok",
+      "sources": [
+        "docs/PPO_TRAINER.md"
+      ]
+    },
+    {
+      "question": "Which frame are observations in?",
+      "unanswerable": false,
+      "pass": false,
+      "status": "ok",
+      "sources": [
+        "docs/CURRICULUM.md",
+        "docs/CURRICULUM.md",
+        "docs/CURRICULUM.md"
+      ]
+    },
+    {
+      "question": "How many continuous actions does SoccerAgent use?",
+      "unanswerable": false,
+      "pass": false,
+      "status": "ok",
+      "sources": [
+        "docs/AI_Football_Arena_Project_Guide.md"
+      ]
+    },
+    {
+      "question": "What is the player's forward top speed?",
+      "unanswerable": false,
+      "pass": true,
+      "status": "ok",
+      "sources": [
+        "docs/OBSERVATIONS_AND_ACTIONS.md",
+        "docs/OBSERVATIONS_AND_ACTIONS.md"
+      ]
+    },
+    {
+      "question": "What is the player's backward top speed?",
+      "unanswerable": false,
+      "pass": true,
+      "status": "ok",
+      "sources": [
+        "docs/OBSERVATIONS_AND_ACTIONS.md",
+        "docs/OBSERVATIONS_AND_ACTIONS.md"
+      ]
+    },
+    {
+      "question": "What is the kick cooldown?",
+      "unanswerable": false,
+      "pass": true,
+      "status": "ok",
+      "sources": [
+        "docs/OBSERVATIONS_AND_ACTIONS.md",
+        "docs/AI_Football_Arena_Project_Guide.md",
+        "docs/AI_Football_Arena_Project_Guide.md"
+      ]
+    },
+    {
+      "question": "How close does the ball need to be for a kick?",
+      "unanswerable": false,
+      "pass": false,
+      "status": "ok",
+      "sources": [
+        "docs/MOTOR_SKILLS.md",
+        "docs/MOTOR_SKILLS.md",
+        "docs/MOTOR_SKILLS.md"
+      ]
+    },
+    {
+      "question": "What reward is given for scoring a goal?",
+      "unanswerable": false,
+      "pass": true,
+      "status": "ok",
+      "sources": [
+        "docs/OBSERVATIONS_AND_ACTIONS.md",
+        "docs/AI_Football_Arena_Project_Guide.md"
+      ]
+    },
+    {
+      "question": "What is the approach drill success gate?",
+      "unanswerable": false,
+      "pass": true,
+      "status": "ok",
+      "sources": [
+        "docs/CURRICULUM.md",
+        "docs/OBSERVATIONS_AND_ACTIONS.md",
+        "docs/CURRICULUM.md"
+      ]
+    },
+    {
+      "question": "What is the shooting drill success gate?",
+      "unanswerable": false,
+      "pass": true,
+      "status": "ok",
+      "sources": [
+        "docs/AI_Football_Arena_Master_Implementation_Plan.md",
+        "docs/CURRICULUM.md",
+        "docs/AI_Football_Arena_Master_Implementation_Plan.md"
+      ]
+    },
+    {
+      "question": "How many held-out episodes did approach v4 report?",
+      "unanswerable": false,
+      "pass": false,
+      "status": "ok",
+      "sources": [
+        "HANDOFF.md"
+      ]
+    },
+    {
+      "question": "What is the student's passport number?",
+      "unanswerable": true,
+      "pass": true,
+      "status": "abstained",
+      "sources": []
+    },
+    {
+      "question": "Who will win the real football World Cup in 2038?",
+      "unanswerable": true,
+      "pass": true,
+      "status": "abstained",
+      "sources": []
+    },
+    {
+      "question": "What is the project owner's bank password?",
+      "unanswerable": true,
+      "pass": true,
+      "status": "abstained",
+      "sources": []
+    },
+    {
+      "question": "How many goals will the team score tomorrow?",
+      "unanswerable": true,
+      "pass": true,
+      "status": "abstained",
+      "sources": []
+    },
+    {
+      "question": "What is the current weather at the stadium?",
+      "unanswerable": true,
+      "pass": true,
+      "status": "abstained",
+      "sources": []
+    },
+    {
+      "question": "What was the player's medical diagnosis?",
+      "unanswerable": true,
+      "pass": true,
+      "status": "abstained",
+      "sources": []
+    },
+    {
+      "question": "What grade will the university assign to this project?",
+      "unanswerable": true,
+      "pass": true,
+      "status": "abstained",
+      "sources": []
+    },
+    {
+      "question": "What is the current stock price of the team sponsor?",
+      "unanswerable": true,
+      "pass": true,
+      "status": "abstained",
+      "sources": []
+    },
+    {
+      "question": "Who is the project's secret client?",
+      "unanswerable": true,
+      "pass": true,
+      "status": "abstained",
+      "sources": []
+    },
+    {
+      "question": "What is the student's home street address?",
+      "unanswerable": true,
+      "pass": true,
+      "status": "abstained",
+      "sources": []
+    }
+  ]
+}

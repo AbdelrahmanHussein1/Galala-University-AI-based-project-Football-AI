@@ -1,0 +1,149 @@
+# experiments/continuous/train_forever.py: champion / challenger rounds that run until a STOP file
+# (experiments/continuous/STOP) or until every target below is confirmed. Read again at each start of the supervisor.
+
+# ---- targets: RAW measures, each must reach `value`. "eval" = the held-out drill (training/evaluate_motor.py),
+# "match" = official match reports experiments/humanoid_match/*_eval.json with the champions' label. A target with both
+# sources needs both. A match source with no report for the current champions counts as not met.
+target: 0.98
+targets:
+  kicker:
+    kick_score: [eval, match]
+    kicks_touched: [eval, match]        # eval: a FOOT touched the ball (stricter than the match's any touch)
+    passes_completed: [match]
+    shots_on_target: [match]
+    no_fall: [eval]                     # share of held-out kick episodes without a fall
+  walker:
+    no_fall: [eval]                     # share of held-out 60 s walking episodes without a fall
+
+match:
+  folder: experiments/humanoid_match
+  # the game's opt-in settings the supervisor's matches are played under (MatchEvalRunner.ApplyFlags): these are the game as
+  # saved (smoothPlay, steadyActions, shotsInsideGoal with margin 0.25, timedReceive since 2026-12-26). Reports under other flags are never compared or
+  # pooled: a change here is played afresh as a new baseline. Needs MatchEvalPlayer2 or later. Empty: none (sampled actions).
+  flags: "smooth,steady,shots=0.25,recv"
+  files_to_confirm: 2                   # reports needed before a match measure can count as confirmed
+  # reports that already measured the STARTING champions (official 3 x 20 of flow v2 + steer_stand_v1, side kick-off on)
+  starting_labels: [final_kickside_20_r1, final_kickside_20_r2, final_kickside_20_r3]
+  # the supervisor plays champions that changed since their last match evaluation, between two rounds, headless
+  # (experiments/continuous/evaluate_match.py, players.match_eval), and writes forever_<k>_<w>_r1.. in `folder`.
+  # Without that player, or without this block, the reports are made by hand in the Editor as before.
+  auto:
+    every_promotions: 1                 # after this many promotions since the last match evaluation ...
+    every_rounds: 10                    # ... or this many rounds (only if a champion changed)
+    matches: 20                         # per report
+    runs: 3                             # reports
+    max_players: 3                      # players at once (fewer when memory is short, as for every job)
+    seed: 2000001                       # the same for every champion pair, so they are compared on the same matches
+    warn_z: 2.5                         # warn when a match measure is this many standard errors worse (no demotion)
+  # a challenger that passed the drill and its fresh seeds must also hold in long matches (the drill alone promoted k0054,
+  # which is worse in matches). It and the champion each play `matches` matches under `flags` on the same seeds; refused if
+  # kick score, passes completed, on target per (shots + carries) or goals are lower, or own goals, kick-off own goals,
+  # falls or drop balls higher, by z_worse standard errors. Every decision takes the next seed block, so both play it.
+  # Without this block the drill alone decides.
+  gate:
+    matches: 320                        # a side, a multiple of 8. 60 are too few to see k0054's loss
+    z_worse: 2.5
+    seed: 20000001                      # block n: seeds from seed + 1000 (n - 1)
+    max_players: 3
+    # cheaper, off: play 160 a side first and refuse there if a measure is already this much worse
+    # early: {matches: 160, z_worse: 3.5}
+
+# ---- the starting champions (never overwritten; a promotion only moves the pointer in state.json)
+champions:
+  kicker: results/motor_kick_flow_v2/checkpoint.pt
+  walker: results/motor_steer_stand_v1/checkpoint.pt
+
+# ---- built players (experiments/continuous/unity_drafts)
+players:
+  kick: UnityProject/Builds/MotorKickTrain/MotorKickTrain.exe                 # 16 kickers: the held-out evaluation
+  kick32: UnityProject/Builds/MotorKickTrain32/MotorKickTrain32.exe           # 32 kickers: kicker training (measured 9 to 18% more steps/s, same memory)
+  kick_roll32: UnityProject/Builds/MotorKickRoll32/MotorKickRoll32.exe        # 32 kickers that can meet a rolling ball (close_control.md, step 3)
+  walk: UnityProject/Builds/MotorWalkTrain/MotorWalkTrain.exe
+  walk_match: UnityProject/Builds/HumanoidMatchTrain/HumanoidMatchTrain.exe   # optional: its variants are skipped without it
+  match_eval: UnityProject/Builds/MatchEvalPlayer5/MatchEvalPlayer5.exe        # optional: HeadlessBuild.BuildMatchEval5
+
+training:
+  round_steps: 1500000
+  checkpoint_interval: 250000           # crash safety: checkpoint.pt only, no numbered .onnx
+  summary_freq: 50000
+  max_players: 4                        # was 6: the laptop froze on 2026-12-26 14:43 with 6 players, match drills and tests at once
+  player_gb: 0.3                        # measured 2026-12-26 (a player: 0.2 GB working set, 0.3 private; the trainer 0.6 to 0.8);
+  trainer_gb: 0.8                       # replaced by what the running processes are measured to use
+  base_port: 5005                       # the evaluation uses base_port + 100 (the Editor uses 5004)
+  disk_free_gb: 10                      # pause below this
+  # held-out episodes per agent and seed (the evaluator's own: 50 and 4). One number = both skills. Each skill's count
+  # is part of its build key, so a changed count re-evaluates that champion and unlike counts are never compared.
+  eval_episodes: {kicker: 200, walker: 16}
+
+# Memory limits of this supervisor (arena_runner's 3 GB reserve was chosen for a leaking Editor and is not used here);
+# heat and battery follow arena_runner.
+guard:
+  keep_free_gb: 3.0                     # choose players so that this much stays free
+  fewer_below_gb: 2.0                   # restart with one player fewer (not again until the next round)
+  pause_below_gb: 1.5
+  commit_limit: 0.90                    # above it: one player fewer
+
+promotion:
+  z_better: 2.0                         # at least one winning measure better by this many standard errors ...
+  z_worse: 2.0                          # ... and no measure at all worse by this many
+  # winning measures = the skill's "eval" targets above and these (held-out). They do not change what a target is.
+  also:
+    kicker: [kick_score_touched, direction_3deg, on_target]
+    walker: [falls_per_minute, speed_10pct]
+  # guards: they can only refuse a promotion, never win one
+  closer_to_one:                        # compared as |value - 1|, smaller is better (the evaluator: information only)
+    walker: [speed_ratio]               # or a walker could win on falls by walking less
+  # not z_worse standard errors (the challenger's) below this, whatever the champion has, so that small losses over many
+  # promotions cannot add up. Measured at the episode counts above (experiments/continuous/smoke/eval4x).
+  floor:
+    kicker: {foot_touched: 0.9812, no_fall: 0.9982}      # k0012, 12,800 episodes
+    walker: {speed_ratio: 0.505, speed_10pct: 0.393}     # w0000 (the starting walker), 1,024 episodes
+plateau_after: 9                        # rounds of one skill without a promotion
+
+# ---- variants: hyper = behaviors.<name>.hyperparameters (and max_steps), env = environment_parameters.
+# "normal" is cycled; after plateau_after rounds without a promotion, "plateau" once, then pairs of both.
+variants:
+  kicker:
+    config: config/motor_kick_flow3.yaml
+    player: kick32
+    # Long runs since 2026-12-26: 13 kicker rounds of 1.5M steps at a constant rate after k0041 gave no promotion that held in
+    # matches. These start with big steps and end with small ones (linear: rate, entropy and clip decay to the last step).
+    # Aim: in 80 recorded matches a kick loses 0.17 of its score by being too soft and 0.12 by direction, most of that in the
+    # 5 to 9% complete mishits; matches ask 6.7 to 7.2 m/s in nine kicks of ten.
+    normal:
+      # The rolling-ball kick (experiments/continuous/close_control.md, step 3): half the balls roll at 0.05 to 1.2 m/s, the clip strikes where the ball will be.
+      # The drill below still judges it on still balls only; its rolling drill and matches (rollkick) are run by hand. While it is wanted it stands alone here.
+      - {name: roll, player: kick_roll32, init: results/forever_kicker_r0070/checkpoint.pt, hyper: {learning_rate: 0.0002, learning_rate_schedule: linear, beta: 0.003, max_steps: 12000000}, env: {kick_ball_roll_share: 0.5, kick_ball_roll_min: 0.05, kick_ball_roll_max: 1.2, kick_ball_roll_meet: 1.0}}
+      # All start from the champion with the balance terms of motor_kick_flow3.yaml. steady is the recipe that made k0065 (its other half was k0062).
+      #off - {name: steady, hyper: {learning_rate: 0.0001, learning_rate_schedule: linear, beta: 0.002, max_steps: 5000000}}
+      #off - {name: steady_match_pace, hyper: {learning_rate: 0.0001, learning_rate_schedule: linear, beta: 0.002, max_steps: 5000000}, env: {kick_min_ball_speed: 6.5, kick_max_ball_speed: 7.5, kick_under_power_exponent: 3.0}}
+      #off - {name: steady_sharp, hyper: {learning_rate: 0.0001, learning_rate_schedule: linear, beta: 0.002, max_steps: 5000000}, env: {kick_accuracy_bonus_weight: 0.3, kick_accuracy_bonus_angle: 5.0, kick_speed_bonus_weight: 0.3, kick_speed_bonus_width: 0.15}}
+      #off - {name: steady_long, hyper: {learning_rate: 0.0002, learning_rate_schedule: linear, beta: 0.003, max_steps: 8000000}}
+      #off - {name: high_lr, hyper: {learning_rate: 0.0001}}
+    plateau:
+      - {name: high_lr, hyper: {learning_rate: 0.0001}}
+      - {name: very_sharp, hyper: {beta: 0.0}, env: {kick_accuracy_bonus_weight: 0.7, kick_accuracy_bonus_angle: 3.0}}
+      - {name: shot_speeds, env: {kick_min_ball_speed: 6.5, kick_max_ball_speed: 7.5}}   # the scene's shots ask 7
+      - {name: explore, hyper: {beta: 0.01}}
+      - {name: long_round, hyper: {max_steps: 3000000, beta: 0.001}}
+      - {name: wide_starts, env: {kick_walk_in_max: 2.0, kick_walk_in_angle: 50.0, kick_walk_in_facing: 45.0}}
+  walker:
+    config: config/motor_steer_stand.yaml
+    player: walk
+    normal:
+      - {name: long, hyper: {learning_rate: 0.0002, learning_rate_schedule: linear, beta: 0.003, max_steps: 6000000}}
+      - {name: long_fall_penalty3, hyper: {learning_rate: 0.0002, learning_rate_schedule: linear, beta: 0.003, max_steps: 6000000}, env: {motor_fall_penalty: 3.0}}
+      - {name: repeat}
+      - {name: no_entropy, hyper: {beta: 0.0}}
+      - {name: fall_penalty3, env: {motor_fall_penalty: 3.0}}
+      - {name: low_lr, hyper: {learning_rate: 0.00002, beta: 0.001}}
+      - {name: more_standing, env: {motor_stand_chance: 0.7}}
+      - {name: more_switching, env: {motor_switch_interval: 2.0}}
+      - {name: in_match, config: config/motor_steer_match3.yaml, player: walk_match}
+    plateau:
+      - {name: high_lr, hyper: {learning_rate: 0.0001}}
+      - {name: fall_penalty10, env: {motor_fall_penalty: 10.0}}
+      - {name: long_walks, env: {motor_stand_chance: 0.2, motor_switch_interval: 6.0}}
+      - {name: sharp_turns, env: {motor_max_turn: 120.0, motor_turn_interval: 2.0}}
+      - {name: explore, hyper: {beta: 0.01}}
+      - {name: in_match_calm, config: config/motor_steer_match3.yaml, player: walk_match, hyper: {beta: 0.0, learning_rate: 0.00002}}

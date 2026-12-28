@@ -1,0 +1,16 @@
+# Tabular Q-learning on the toy 2v2 football environment (master plan section 4)
+algo: q
+opponent: scripted        # fixed scripted opponent first (plan M7); also: random, mixed
+episodes: 3000
+eval_every: 500
+eval_matches: 40          # tuning seeds only (800,000,000+)
+env:
+  match_seconds: 45
+  score_limit: 3
+  gamma: 0.99             # per base tick, used to discount option rewards
+q:
+  alpha: 0.1
+  gamma: 0.99
+  eps0: 1.0
+  eps_decay: 0.995
+  eps_min: 0.02

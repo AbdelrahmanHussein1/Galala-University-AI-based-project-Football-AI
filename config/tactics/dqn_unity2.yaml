@@ -1,0 +1,27 @@
+# Tactical DQN on the Unity2-calibrated simulation (master plan section 4): MLP 2x128, Adam 3e-4, replay 100k, warm-up 2000,
+# batch 64, hard target copy every 1000 updates, Huber loss, gradient-norm clip 10.
+algo: dqn
+opponent: scripted
+episodes: 2500
+eval_every: 250
+eval_matches: 40
+env:
+  profile: unity2          # calibrated to the final Unity match (toy_env.UNITY2_PHYSICS)
+  match_seconds: 90
+  score_limit: 3
+  gamma: 0.99
+dqn:
+  hidden: 128
+  layers: 2
+  lr: 0.0003
+  gamma: 0.99
+  replay_capacity: 100000
+  warmup: 2000
+  batch: 64
+  target_sync: 1000
+  grad_clip: 10.0
+  double: false
+  updates_per_transition: 0.25   # recorded update-to-environment-step ratio
+  eps0: 1.0
+  eps_decay: 0.997
+  eps_min: 0.02

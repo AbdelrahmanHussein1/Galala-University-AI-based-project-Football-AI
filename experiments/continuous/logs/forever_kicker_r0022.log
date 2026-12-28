@@ -1,0 +1,43 @@
+Connected: HumanoidKick?team=0, 303 observations, 42 actions, 6 players
+Initialized from results\forever_kicker_r0012\checkpoint.pt
+Step    50,007       14 s  episodes  2025  reward  18.504  length   24.5  entropy  0.51  std 0.70  Kick/Fell walk-in 0.004  Kick/Kicked walk-in 0.982  Kick/Speed ratio 0.834  Kick/Score 0.691  Kick/Score walk-in 0.691  Kick/Foot first 0.997  Kick/Ball speed 6.587
+Step   100,009       28 s  episodes  2098  reward  18.747  length   24.8  entropy  0.51  std 0.70  Kick/Speed ratio 0.850  Kick/Score 0.701  Kick/Score walk-in 0.701  Kick/Foot first 0.997  Kick/Ball speed 6.744  Kick/Fell walk-in 0.005  Kick/Kicked walk-in 0.981
+Step   150,064       44 s  episodes  2139  reward  18.714  length   24.5  entropy  0.51  std 0.70  Kick/Speed ratio 0.844  Kick/Score 0.702  Kick/Score walk-in 0.702  Kick/Foot first 0.999  Kick/Ball speed 6.697  Kick/Fell walk-in 0.007  Kick/Kicked walk-in 0.981
+Step   200,055       64 s  episodes  2103  reward  18.732  length   24.7  entropy  0.51  std 0.70  Kick/Fell walk-in 0.005  Kick/Kicked walk-in 0.984  Kick/Speed ratio 0.847  Kick/Score 0.697  Kick/Score walk-in 0.697  Kick/Foot first 0.997  Kick/Ball speed 6.717
+Step   250,018       84 s  episodes  2132  reward  18.701  length   24.6  entropy  0.51  std 0.70  Kick/Speed ratio 0.845  Kick/Score 0.697  Kick/Score walk-in 0.697  Kick/Foot first 0.997  Kick/Ball speed 6.680  Kick/Fell walk-in 0.004  Kick/Kicked walk-in 0.983
+Saved checkpoint
+Step   300,062      104 s  episodes  2115  reward  18.519  length   24.6  entropy  0.51  std 0.70  Kick/Speed ratio 0.837  Kick/Score 0.693  Kick/Score walk-in 0.693  Kick/Foot first 0.996  Kick/Ball speed 6.620  Kick/Fell walk-in 0.005  Kick/Kicked walk-in 0.982
+Step   350,001      121 s  episodes  2123  reward  18.686  length   24.5  entropy  0.51  std 0.70  Kick/Speed ratio 0.846  Kick/Score 0.702  Kick/Score walk-in 0.702  Kick/Foot first 0.997  Kick/Ball speed 6.686  Kick/Fell walk-in 0.006  Kick/Kicked walk-in 0.979
+Step   400,010      142 s  episodes  2123  reward  18.914  length   24.6  entropy  0.51  std 0.70  Kick/Fell walk-in 0.008  Kick/Kicked walk-in 0.976  Kick/Speed ratio 0.865  Kick/Score 0.712  Kick/Score walk-in 0.712  Kick/Foot first 0.995  Kick/Ball speed 6.816
+Step   450,031      163 s  episodes  2138  reward  18.584  length   24.4  entropy  0.51  std 0.70  Kick/Fell walk-in 0.006  Kick/Kicked walk-in 0.980  Kick/Speed ratio 0.844  Kick/Score 0.694  Kick/Score walk-in 0.694  Kick/Foot first 0.997  Kick/Ball speed 6.731
+Step   500,020      183 s  episodes  2105  reward  18.914  length   24.7  entropy  0.51  std 0.70  Kick/Fell walk-in 0.009  Kick/Kicked walk-in 0.983  Kick/Speed ratio 0.855  Kick/Score 0.702  Kick/Score walk-in 0.702  Kick/Foot first 0.995  Kick/Ball speed 6.769
+Saved checkpoint
+Step   550,043      201 s  episodes  2140  reward  18.737  length   24.4  entropy  0.51  std 0.70  Kick/Speed ratio 0.857  Kick/Score 0.693  Kick/Score walk-in 0.693  Kick/Foot first 0.996  Kick/Ball speed 6.793  Kick/Fell walk-in 0.006  Kick/Kicked walk-in 0.985
+Step   600,012      219 s  episodes  2128  reward  18.941  length   24.5  entropy  0.51  std 0.70  Kick/Speed ratio 0.867  Kick/Score 0.706  Kick/Score walk-in 0.706  Kick/Foot first 0.994  Kick/Ball speed 6.875  Kick/Fell walk-in 0.006  Kick/Kicked walk-in 0.981
+Step   650,067      239 s  episodes  2135  reward  18.852  length   24.5  entropy  0.51  std 0.70  Kick/Speed ratio 0.863  Kick/Score 0.702  Kick/Score walk-in 0.702  Kick/Foot first 0.994  Kick/Ball speed 6.851  Kick/Fell walk-in 0.005  Kick/Kicked walk-in 0.981
+Step   700,178      261 s  episodes  2142  reward  18.576  length   24.3  entropy  0.51  std 0.70  Kick/Speed ratio 0.857  Kick/Score 0.694  Kick/Score walk-in 0.694  Kick/Foot first 0.997  Kick/Ball speed 6.793  Kick/Fell walk-in 0.007  Kick/Kicked walk-in 0.975
+Step   750,098      281 s  episodes  2147  reward  18.684  length   24.3  entropy  0.51  std 0.70  Kick/Speed ratio 0.855  Kick/Score 0.697  Kick/Score walk-in 0.697  Kick/Foot first 0.994  Kick/Ball speed 6.817  Kick/Fell walk-in 0.007  Kick/Kicked walk-in 0.982
+Saved checkpoint
+Step   800,031      300 s  episodes  2132  reward  18.877  length   24.4  entropy  0.51  std 0.70  Kick/Fell walk-in 0.006  Kick/Kicked walk-in 0.976  Kick/Speed ratio 0.863  Kick/Score 0.710  Kick/Score walk-in 0.710  Kick/Foot first 0.996  Kick/Ball speed 6.840
+Step   850,016      321 s  episodes  2112  reward  18.941  length   24.6  entropy  0.51  std 0.70  Kick/Speed ratio 0.862  Kick/Score 0.704  Kick/Score walk-in 0.704  Kick/Foot first 0.997  Kick/Ball speed 6.823  Kick/Fell walk-in 0.009  Kick/Kicked walk-in 0.982
+Step   900,034      339 s  episodes  2139  reward  18.882  length   24.4  entropy  0.51  std 0.70  Kick/Speed ratio 0.861  Kick/Score 0.700  Kick/Score walk-in 0.700  Kick/Foot first 0.995  Kick/Ball speed 6.858  Kick/Fell walk-in 0.006  Kick/Kicked walk-in 0.987
+Step   950,061      356 s  episodes  2135  reward  19.079  length   24.5  entropy  0.51  std 0.70  Kick/Fell walk-in 0.007  Kick/Kicked walk-in 0.981  Kick/Speed ratio 0.864  Kick/Score 0.710  Kick/Score walk-in 0.710  Kick/Foot first 0.998  Kick/Ball speed 6.895
+Step 1,000,055      374 s  episodes  2134  reward  18.732  length   24.5  entropy  0.51  std 0.70  Kick/Speed ratio 0.855  Kick/Score 0.694  Kick/Score walk-in 0.694  Kick/Foot first 0.997  Kick/Ball speed 6.810  Kick/Fell walk-in 0.007  Kick/Kicked walk-in 0.981
+Saved checkpoint
+Step 1,050,095      392 s  episodes  2116  reward  19.262  length   24.6  entropy  0.51  std 0.71  Kick/Fell walk-in 0.009  Kick/Kicked walk-in 0.980  Kick/Speed ratio 0.889  Kick/Score 0.721  Kick/Score walk-in 0.721  Kick/Foot first 0.993  Kick/Ball speed 7.059
+Step 1,100,129      409 s  episodes  2128  reward  19.006  length   24.6  entropy  0.51  std 0.71  Kick/Speed ratio 0.873  Kick/Score 0.702  Kick/Score walk-in 0.702  Kick/Foot first 0.995  Kick/Ball speed 6.922  Kick/Fell walk-in 0.008  Kick/Kicked walk-in 0.977
+Step 1,150,014      430 s  episodes  2115  reward  18.954  length   24.5  entropy  0.51  std 0.71  Kick/Speed ratio 0.871  Kick/Score 0.706  Kick/Score walk-in 0.706  Kick/Foot first 0.997  Kick/Ball speed 6.889  Kick/Fell walk-in 0.009  Kick/Kicked walk-in 0.980
+Stopped by the supervisor.
+Saved checkpoint and HumanoidKick.onnx
+Connected: HumanoidKick?team=0, 303 observations, 42 actions, 6 players
+Resumed forever_kicker_r0022 at step 1,155,503
+Step 1,200,010       17 s  episodes  1800  reward  19.023  length   24.5  entropy  0.51  std 0.71  Kick/Speed ratio 0.868  Kick/Score 0.704  Kick/Score walk-in 0.704  Kick/Foot first 0.995  Kick/Ball speed 6.869  Kick/Fell walk-in 0.004  Kick/Kicked walk-in 0.984
+Step 1,250,059       35 s  episodes  2112  reward  19.272  length   24.6  entropy  0.51  std 0.71  Kick/Fell walk-in 0.008  Kick/Kicked walk-in 0.983  Kick/Speed ratio 0.876  Kick/Score 0.712  Kick/Score walk-in 0.712  Kick/Foot first 0.997  Kick/Ball speed 6.950
+Saved checkpoint
+Step 1,300,089       57 s  episodes  2129  reward  19.020  length   24.4  entropy  0.51  std 0.71  Kick/Speed ratio 0.876  Kick/Score 0.712  Kick/Score walk-in 0.712  Kick/Foot first 0.996  Kick/Ball speed 6.935  Kick/Fell walk-in 0.008  Kick/Kicked walk-in 0.979
+Step 1,350,061       77 s  episodes  2125  reward  18.865  length   24.6  entropy  0.51  std 0.71  Kick/Speed ratio 0.855  Kick/Score 0.693  Kick/Score walk-in 0.693  Kick/Foot first 0.995  Kick/Ball speed 6.780  Kick/Fell walk-in 0.007  Kick/Kicked walk-in 0.981
+Step 1,400,009       97 s  episodes  2115  reward  18.863  length   24.6  entropy  0.51  std 0.71  Kick/Speed ratio 0.858  Kick/Score 0.699  Kick/Score walk-in 0.699  Kick/Foot first 0.995  Kick/Ball speed 6.798  Kick/Fell walk-in 0.007  Kick/Kicked walk-in 0.983
+Step 1,450,109      115 s  episodes  2124  reward  19.157  length   24.6  entropy  0.51  std 0.71  Kick/Fell walk-in 0.006  Kick/Kicked walk-in 0.984  Kick/Speed ratio 0.872  Kick/Score 0.714  Kick/Score walk-in 0.714  Kick/Foot first 0.996  Kick/Ball speed 6.913
+Step 1,500,010      136 s  episodes  2133  reward  19.124  length   24.4  entropy  0.51  std 0.71  Kick/Speed ratio 0.858  Kick/Score 0.711  Kick/Score walk-in 0.711  Kick/Foot first 0.997  Kick/Ball speed 6.804  Kick/Fell walk-in 0.004  Kick/Kicked walk-in 0.983
+Saved checkpoint
+Saved checkpoint and HumanoidKick.onnx

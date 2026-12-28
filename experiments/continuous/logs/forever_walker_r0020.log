@@ -1,0 +1,39 @@
+Connected: Humanoid?team=0, 291 observations, 42 actions, 6 players
+Initialized from results\motor_steer_stand_v1\checkpoint.pt
+Step    50,000       24 s  episodes    98  reward 705.105  length  349.7  entropy  0.34  std 0.43  Kick/Speed ratio 0.855  Kick/Score 0.739  Kick/Score walk-in 0.739  Kick/Foot first 1.000  Kick/Ball speed 6.140  Motor/Switch survived 0.964
+Step   100,009       47 s  episodes    81  reward 1038.065  length  511.4  entropy  0.34  std 0.43  Motor/Switch survived 0.982  Kick/Speed ratio 0.904  Kick/Score 0.715  Kick/Score walk-in 0.715  Kick/Foot first 1.000  Kick/Ball speed 6.428
+Step   150,007       70 s  episodes    78  reward 1439.196  length  714.9  entropy  0.34  std 0.43  Motor/Switch survived 0.976  Kick/Speed ratio 0.836  Kick/Score 0.694  Kick/Score walk-in 0.694  Kick/Foot first 1.000  Kick/Ball speed 5.927
+Step   200,002       93 s  episodes    86  reward 1365.829  length  675.6  entropy  0.34  std 0.43  Motor/Switch survived 0.968  Kick/Speed ratio 0.879  Kick/Score 0.684  Kick/Score walk-in 0.684  Kick/Foot first 1.000  Kick/Ball speed 6.254
+Step   250,010      119 s  episodes    73  reward 1057.717  length  524.6  entropy  0.34  std 0.43  Motor/Switch survived 0.973  Kick/Speed ratio 0.838  Kick/Score 0.720  Kick/Score walk-in 0.720  Kick/Foot first 1.000  Kick/Ball speed 5.922
+Saved checkpoint
+Step   300,005      144 s  episodes    93  reward 1246.227  length  621.9  entropy  0.34  std 0.43  Motor/Switch survived 0.969  Kick/Speed ratio 0.828  Kick/Score 0.693  Kick/Score walk-in 0.693  Kick/Foot first 1.000  Kick/Ball speed 5.923
+Step   350,006      170 s  episodes    91  reward 1240.601  length  604.9  entropy  0.34  std 0.43  Kick/Speed ratio 0.893  Kick/Score 0.737  Kick/Score walk-in 0.737  Kick/Foot first 1.000  Kick/Ball speed 6.347  Motor/Switch survived 0.971
+Step   400,006      193 s  episodes    69  reward 1140.179  length  564.7  entropy  0.33  std 0.43  Motor/Switch survived 0.979  Kick/Speed ratio 0.915  Kick/Score 0.729  Kick/Score walk-in 0.729  Kick/Foot first 1.000  Kick/Ball speed 6.499
+Step   450,011      217 s  episodes    71  reward 1395.265  length  681.7  entropy  0.34  std 0.43  Motor/Switch survived 0.978  Kick/Speed ratio 0.895  Kick/Score 0.739  Kick/Score walk-in 0.739  Kick/Foot first 1.000  Kick/Ball speed 6.355
+Step   500,011      245 s  episodes    90  reward 1379.170  length  675.0  entropy  0.33  std 0.43  Motor/Switch survived 0.979  Kick/Speed ratio 0.872  Kick/Score 0.701  Kick/Score walk-in 0.701  Kick/Foot first 1.000  Kick/Ball speed 6.200
+Saved checkpoint
+Step   550,023      271 s  episodes    89  reward 1058.130  length  521.2  entropy  0.33  std 0.43  Motor/Switch survived 0.967  Kick/Speed ratio 0.866  Kick/Score 0.708  Kick/Score walk-in 0.708  Kick/Foot first 1.000  Kick/Ball speed 6.166
+Step   600,023      297 s  episodes    83  reward 1237.519  length  617.9  entropy  0.33  std 0.43  Motor/Switch survived 0.967  Kick/Speed ratio 0.841  Kick/Score 0.664  Kick/Score walk-in 0.664  Kick/Foot first 1.000  Kick/Ball speed 5.985
+Step   650,003      321 s  episodes    88  reward 1122.901  length  560.8  entropy  0.33  std 0.43  Motor/Switch survived 0.979  Kick/Speed ratio 0.842  Kick/Score 0.684  Kick/Score walk-in 0.684  Kick/Foot first 1.000  Kick/Ball speed 5.956
+Step   700,010      354 s  episodes    91  reward 1078.518  length  528.1  entropy  0.33  std 0.43  Motor/Switch survived 0.979  Kick/Speed ratio 0.807  Kick/Score 0.656  Kick/Score walk-in 0.656  Kick/Foot first 1.000  Kick/Ball speed 5.754
+Step   750,009      380 s  episodes    84  reward 1170.543  length  572.0  entropy  0.33  std 0.43  Motor/Switch survived 0.977  Kick/Speed ratio 0.888  Kick/Score 0.740  Kick/Score walk-in 0.740  Kick/Foot first 1.000  Kick/Ball speed 6.380
+Saved checkpoint
+Step   800,010      407 s  episodes   100  reward 1160.147  length  582.4  entropy  0.33  std 0.43  Motor/Switch survived 0.959  Kick/Speed ratio 0.878  Kick/Score 0.704  Kick/Score walk-in 0.704  Kick/Foot first 0.986  Kick/Ball speed 6.259
+Step   850,018      448 s  episodes    83  reward 1139.175  length  565.1  entropy  0.33  std 0.43  Motor/Switch survived 0.971  Kick/Speed ratio 0.880  Kick/Score 0.719  Kick/Score walk-in 0.719  Kick/Foot first 1.000  Kick/Ball speed 6.284
+Step   900,001      491 s  episodes    77  reward 1265.308  length  607.6  entropy  0.33  std 0.43  Kick/Speed ratio 0.858  Kick/Score 0.680  Kick/Score walk-in 0.680  Kick/Foot first 1.000  Kick/Ball speed 6.076  Motor/Switch survived 0.986
+Step   950,012      524 s  episodes    80  reward 1378.951  length  682.7  entropy  0.33  std 0.43  Kick/Speed ratio 0.815  Kick/Score 0.676  Kick/Score walk-in 0.676  Kick/Foot first 1.000  Kick/Ball speed 5.778  Motor/Switch survived 0.976
+Step 1,000,020      564 s  episodes    78  reward 1098.134  length  550.7  entropy  0.33  std 0.43  Motor/Switch survived 0.973  Kick/Speed ratio 0.872  Kick/Score 0.697  Kick/Score walk-in 0.697  Kick/Foot first 1.000  Kick/Ball speed 6.185
+Saved checkpoint
+Step 1,050,003      600 s  episodes    82  reward 1316.620  length  642.6  entropy  0.33  std 0.43  Motor/Switch survived 0.962  Kick/Speed ratio 0.842  Kick/Score 0.681  Kick/Score walk-in 0.681  Kick/Foot first 1.000  Kick/Ball speed 5.989
+Step 1,100,015      640 s  episodes    76  reward 1201.640  length  592.4  entropy  0.33  std 0.43  Motor/Switch survived 0.983  Kick/Speed ratio 0.859  Kick/Score 0.681  Kick/Score walk-in 0.681  Kick/Foot first 1.000  Kick/Ball speed 6.085
+Step 1,150,016      676 s  episodes    85  reward 1464.316  length  719.6  entropy  0.33  std 0.43  Kick/Speed ratio 0.865  Kick/Score 0.699  Kick/Score walk-in 0.699  Kick/Foot first 1.000  Kick/Ball speed 6.203  Motor/Switch survived 0.982
+Step 1,200,012      722 s  episodes    90  reward 1087.690  length  528.4  entropy  0.33  std 0.43  Motor/Switch survived 0.970  Kick/Speed ratio 0.875  Kick/Score 0.682  Kick/Score walk-in 0.682  Kick/Foot first 1.000  Kick/Ball speed 6.253
+Step 1,250,017      773 s  episodes   101  reward 982.084  length  474.2  entropy  0.33  std 0.43  Motor/Switch survived 0.976  Kick/Speed ratio 0.922  Kick/Score 0.759  Kick/Score walk-in 0.759  Kick/Foot first 1.000  Kick/Ball speed 6.525
+Saved checkpoint
+Step 1,300,022      805 s  episodes    88  reward 1232.444  length  595.8  entropy  0.33  std 0.43  Motor/Switch survived 0.975  Kick/Speed ratio 0.922  Kick/Score 0.761  Kick/Score walk-in 0.761  Kick/Foot first 0.985  Kick/Ball speed 6.529
+Step 1,350,014      835 s  episodes    81  reward 1176.337  length  578.1  entropy  0.33  std 0.43  Motor/Switch survived 0.982  Kick/Speed ratio 0.889  Kick/Score 0.742  Kick/Score walk-in 0.742  Kick/Foot first 1.000  Kick/Ball speed 6.304
+Step 1,400,017      875 s  episodes    87  reward 1304.328  length  625.3  entropy  0.33  std 0.43  Motor/Switch survived 0.995  Kick/Speed ratio 0.823  Kick/Score 0.665  Kick/Score walk-in 0.665  Kick/Foot first 1.000  Kick/Ball speed 5.831
+Step 1,450,014      917 s  episodes    82  reward 1208.805  length  578.2  entropy  0.33  std 0.43  Motor/Switch survived 0.989  Kick/Speed ratio 0.888  Kick/Score 0.723  Kick/Score walk-in 0.723  Kick/Foot first 1.000  Kick/Ball speed 6.325
+Step 1,500,021      961 s  episodes    90  reward 1240.781  length  599.6  entropy  0.33  std 0.43  Motor/Switch survived 0.981  Kick/Speed ratio 0.814  Kick/Score 0.666  Kick/Score walk-in 0.666  Kick/Foot first 1.000  Kick/Ball speed 5.764
+Saved checkpoint
+Saved checkpoint and Humanoid.onnx

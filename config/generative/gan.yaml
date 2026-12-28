@@ -1,0 +1,20 @@
+motion_dir: UnityProject/Assets/Characters/Footballer/Motions
+# Must stay identical to config/generative/vae.yaml (checked by test_motion_gan.py).
+split:
+  train: [Idle, Walk, Jog]
+  validation: [Stop]
+  test: [Pass, Shot]
+frame_rate: 30
+segments: 14
+window: 8
+stride: 4
+hidden_dim: 128
+noise_dim: 16
+batch_size: 32
+learning_rate: 0.0002
+adam_beta1: 0.5
+label_smoothing: 0.1
+std_floor: 0.05
+epochs: 300
+num_generated: 64
+balanced_sampling: true

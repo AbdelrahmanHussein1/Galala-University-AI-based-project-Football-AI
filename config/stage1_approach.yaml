@@ -1,0 +1,39 @@
+# Curriculum stage 1: one player learns to reach a still ball.
+# Gate (docs/CURRICULUM.md): at least 80% of held-out episodes reach the ball within 10 s (episodes last 30 s).
+# Train in the Training scene (16 arenas):
+#   .venv\Scripts\mlagents-learn.exe config\stage1_approach.yaml --run-id stage1_approach_v4_seed1 --seed 1
+# Hyperparameters are the starting values from the project guide, section 10.
+behaviors:
+  Football:
+    trainer_type: ppo
+    hyperparameters:
+      batch_size: 1024
+      buffer_size: 10240
+      learning_rate: 0.0003
+      beta: 0.005
+      epsilon: 0.2
+      lambd: 0.95
+      num_epoch: 3
+      learning_rate_schedule: linear
+    network_settings:
+      normalize: false
+      hidden_units: 128
+      num_layers: 2
+    reward_signals:
+      extrinsic:
+        gamma: 0.99
+        strength: 1.0
+    keep_checkpoints: 10
+    checkpoint_interval: 50000
+    max_steps: 500000
+    time_horizon: 128
+    summary_freq: 10000
+
+environment_parameters:
+  drill: 1.0              # 1 = Approach
+  reward_approach: 0.5    # potential-based: getting closer to the ball
+  reward_progress: 0.02   # not used in this drill
+  reward_shot: 0.03
+  reward_miss: 0.01
+  reward_time: 0.0
+  shaping_gamma: 1.0      # 1 = plain difference. 0.99 paid idle players far from the ball (stage 1 run 1, docs/CURRICULUM.md)

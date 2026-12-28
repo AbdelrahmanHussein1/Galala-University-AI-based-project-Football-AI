@@ -1,0 +1,7 @@
+# Final-test seeds (900,000,000+) on the Unity-calibrated profile.
+seed_start: 900000000
+n_matches: 200
+match_seconds: 90
+score_limit: 3
+profile: unity2
+opponents: [scripted, random]

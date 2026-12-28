@@ -1,0 +1,220 @@
+Action mapping: 60 random action vectors, 1740 joint axes compared (a target of the mirrored action against the reflected target of the partner).
+Largest error in degrees per joint and axis:
+  Chest -> Chest x: 0.000
+  Chest -> Chest y: 0.000
+  Chest -> Chest z: 0.000
+  Head -> Head x: 0.000
+  Head -> Head y: 0.000
+  Head -> Head z: 0.000
+  LeftFoot -> RightFoot x: 0.000
+  LeftFoot -> RightFoot z: 0.000
+  LeftLowerArm -> RightLowerArm x: 0.000
+  LeftLowerLeg -> RightLowerLeg x: 0.000
+  LeftUpperArm -> RightUpperArm x: 0.000
+  LeftUpperArm -> RightUpperArm y: 0.000
+  LeftUpperArm -> RightUpperArm z: 0.000
+  LeftUpperLeg -> RightUpperLeg x: 0.000
+  LeftUpperLeg -> RightUpperLeg y: 0.000
+  LeftUpperLeg -> RightUpperLeg z: 0.000
+  RightFoot -> LeftFoot x: 0.000
+  RightFoot -> LeftFoot z: 0.000
+  RightLowerArm -> LeftLowerArm x: 0.000
+  RightLowerLeg -> LeftLowerLeg x: 0.000
+  RightUpperArm -> LeftUpperArm x: 0.000
+  RightUpperArm -> LeftUpperArm y: 0.000
+  RightUpperArm -> LeftUpperArm z: 0.000
+  RightUpperLeg -> LeftUpperLeg x: 0.000
+  RightUpperLeg -> LeftUpperLeg y: 0.000
+  RightUpperLeg -> LeftUpperLeg z: 0.000
+  Spine -> Spine x: 0.000
+  Spine -> Spine y: 0.000
+  Spine -> Spine z: 0.000
+Sign errors: none
+Other errors: none
+Clamped (the expected angle is outside the other side's range): none
+Quaternion mismatches (joints without clamping): 0, strength mismatches: 0, joints whose axes mix: 0
+
+
+Body symmetry report (tolerance 1e-3, mirror = x negated)
+[Hips] (centre part, against its own reflection)
+    ok    mass 15.0000 / 15.0000
+    ok    rest position (0.0000, 0.9282, 0.0255) / (0.0000, 0.9282, 0.0255) (mirrored left: (0.0000, 0.9282, 0.0255); off by 0.0000)
+    ok    capsule radius 0.1200 / 0.1200, height 0.3200 / 0.3200, direction 0 / 0, centre (0.0000, -0.0200, 0.0000) / (0.0000, -0.0200, 0.0000) (mirrored left (0.0000, -0.0200, 0.0000))
+[Spine] (centre part, against its own reflection)
+    ok    mass 10.0000 / 10.0000
+    ok    rest position (0.0000, 1.0787, 0.0295) / (0.0000, 1.0787, 0.0295) (mirrored left: (0.0000, 1.0787, 0.0295); off by 0.0000)
+    ok    capsule radius 0.1100 / 0.1100, height 0.2543 / 0.2543, direction 1 / 1, centre (0.0000, 0.1265, -0.0129) / (0.0000, 0.1265, -0.0129) (mirrored left (0.0000, 0.1265, -0.0129))
+    ok    anchor (0.0000, 0.0000, 0.0000) / (0.0000, 0.0000, 0.0000) (mirrored left (0.0000, 0.0000, 0.0000)), connected anchor (0.0000, 0.1505, 0.0040) / (0.0000, 0.1505, 0.0040) (mirrored left (0.0000, 0.1505, 0.0040))
+    ok    joint frame (rest pose, world): axis (-1.0000, 0.0000, 0.0000) / (-1.0000, 0.0000, 0.0000), secondary (0.0000, 1.0000, 0.0000) / (0.0000, 1.0000, 0.0000) -> identical
+          target rotation of a joint maps to the partner's as (x, y, z) -> (1.0000 x, -1.0000 y, -1.0000 z)
+    ok    axes driven (x, y, z) True, True, True / True, True, True; joint motion Limited, Limited, Limited / Limited, Limited, Limited
+    ok    angular x limits [-30.0000, 45.0000] / [-30.0000, 45.0000] -> identical (the mirror image needs: identical)
+    ok    angular y limit +-30.0000 / +-30.0000 -> identical (symmetric range, so also mirrored)
+    ok    angular z limit +-25.0000 / +-25.0000 -> identical (symmetric range, so also mirrored)
+    ok    action ranges (x low/high, y, z) [-30.0000, 45.0000], +-30.0000, +-25.0000 / [-30.0000, 45.0000], +-30.0000, +-25.0000; same as the joint limits: True
+    ok    slerp drive spring 40000.0000 / 40000.0000, damper 5000.0000 / 5000.0000, max force 20000.0000 / 20000.0000
+[Chest] (centre part, against its own reflection)
+    ok    mass 8.0000 / 8.0000
+    ok    rest position (0.0000, 1.3317, 0.0038) / (0.0000, 1.3317, 0.0038) (mirrored left: (0.0000, 1.3317, 0.0038); off by 0.0000)
+    ok    capsule radius 0.1200 / 0.1200, height 0.3600 / 0.3600, direction 0 / 0, centre (0.0000, 0.0759, 0.0000) / (0.0000, 0.0759, 0.0000) (mirrored left (0.0000, 0.0759, 0.0000))
+    ok    anchor (0.0000, 0.0000, 0.0000) / (0.0000, 0.0000, 0.0000) (mirrored left (0.0000, 0.0000, 0.0000)), connected anchor (0.0000, 0.2530, -0.0257) / (0.0000, 0.2530, -0.0257) (mirrored left (0.0000, 0.2530, -0.0257))
+    ok    joint frame (rest pose, world): axis (-1.0000, 0.0000, 0.0000) / (-1.0000, 0.0000, 0.0000), secondary (0.0000, 1.0000, 0.0000) / (0.0000, 1.0000, 0.0000) -> identical
+          target rotation of a joint maps to the partner's as (x, y, z) -> (1.0000 x, -1.0000 y, -1.0000 z)
+    ok    axes driven (x, y, z) True, True, True / True, True, True; joint motion Limited, Limited, Limited / Limited, Limited, Limited
+    ok    angular x limits [-20.0000, 30.0000] / [-20.0000, 30.0000] -> identical (the mirror image needs: identical)
+    ok    angular y limit +-25.0000 / +-25.0000 -> identical (symmetric range, so also mirrored)
+    ok    angular z limit +-20.0000 / +-20.0000 -> identical (symmetric range, so also mirrored)
+    ok    action ranges (x low/high, y, z) [-20.0000, 30.0000], +-25.0000, +-20.0000 / [-20.0000, 30.0000], +-25.0000, +-20.0000; same as the joint limits: True
+    ok    slerp drive spring 40000.0000 / 40000.0000, damper 5000.0000 / 5000.0000, max force 20000.0000 / 20000.0000
+[Head] (centre part, against its own reflection)
+    ok    mass 6.0000 / 6.0000
+    ok    rest position (0.0000, 1.4835, -0.0282) / (0.0000, 1.4835, -0.0282) (mirrored left: (0.0000, 1.4835, -0.0282); off by 0.0000)
+    ok    sphere radius 0.1100 / 0.1100, centre (0.0000, 0.1700, 0.0200) / (0.0000, 0.1700, 0.0200) (mirrored left (0.0000, 0.1700, 0.0200))
+    ok    anchor (0.0000, 0.0000, 0.0000) / (0.0000, 0.0000, 0.0000) (mirrored left (0.0000, 0.0000, 0.0000)), connected anchor (0.0000, 0.1518, -0.0320) / (0.0000, 0.1518, -0.0320) (mirrored left (0.0000, 0.1518, -0.0320))
+    ok    joint frame (rest pose, world): axis (-1.0000, 0.0000, 0.0000) / (-1.0000, 0.0000, 0.0000), secondary (0.0000, 1.0000, 0.0000) / (0.0000, 1.0000, 0.0000) -> identical
+          target rotation of a joint maps to the partner's as (x, y, z) -> (1.0000 x, -1.0000 y, -1.0000 z)
+    ok    axes driven (x, y, z) True, True, True / True, True, True; joint motion Limited, Limited, Limited / Limited, Limited, Limited
+    ok    angular x limits [-40.0000, 40.0000] / [-40.0000, 40.0000] -> identical (a symmetric range: also mirrored) (the mirror image needs: identical)
+    ok    angular y limit +-60.0000 / +-60.0000 -> identical (symmetric range, so also mirrored)
+    ok    angular z limit +-30.0000 / +-30.0000 -> identical (symmetric range, so also mirrored)
+    ok    action ranges (x low/high, y, z) [-40.0000, 40.0000], +-60.0000, +-30.0000 / [-40.0000, 40.0000], +-60.0000, +-30.0000; same as the joint limits: True
+    ok    slerp drive spring 40000.0000 / 40000.0000, damper 5000.0000 / 5000.0000, max force 20000.0000 / 20000.0000
+[LeftUpperLeg / RightUpperLeg]
+    ok    mass 14.0000 / 14.0000
+    FLAG  rest position (-0.0914, 0.8755, 0.0195) / (0.0914, 0.8755, 0.0157) (mirrored left: (0.0914, 0.8755, 0.0195); off by 0.0038)
+    FLAG  capsule radius 0.0750 / 0.0750, height 0.3584 / 0.3582, direction 1 / 1, centre (-0.0168, -0.1781, -0.0106) / (0.0168, -0.1781, -0.0090) (mirrored left (0.0168, -0.1781, -0.0106))
+    FLAG  anchor (0.0000, 0.0000, 0.0000) / (0.0000, 0.0000, 0.0000) (mirrored left (0.0000, 0.0000, 0.0000)), connected anchor (-0.0914, -0.0527, -0.0060) / (0.0914, -0.0527, -0.0098) (mirrored left (0.0914, -0.0527, -0.0060))
+    ok    joint frame (rest pose, world): axis (-1.0000, 0.0000, 0.0000) / (-1.0000, 0.0000, 0.0000), secondary (0.0000, 1.0000, 0.0000) / (0.0000, 1.0000, 0.0000) -> identical
+          target rotation of a joint maps to the partner's as (x, y, z) -> (1.0000 x, -1.0000 y, -1.0000 z)
+    ok    axes driven (x, y, z) True, True, True / True, True, True; joint motion Limited, Limited, Limited / Limited, Limited, Limited
+    ok    angular x limits [-100.0000, 30.0000] / [-100.0000, 30.0000] -> identical (the mirror image needs: identical)
+    ok    angular y limit +-30.0000 / +-30.0000 -> identical (symmetric range, so also mirrored)
+    ok    angular z limit +-35.0000 / +-35.0000 -> identical (symmetric range, so also mirrored)
+    ok    action ranges (x low/high, y, z) [-100.0000, 30.0000], +-30.0000, +-35.0000 / [-100.0000, 30.0000], +-30.0000, +-35.0000; same as the joint limits: True
+    ok    slerp drive spring 40000.0000 / 40000.0000, damper 5000.0000 / 5000.0000, max force 20000.0000 / 20000.0000
+[LeftLowerLeg / RightLowerLeg]
+    ok    mass 7.0000 / 7.0000
+    ok    rest position (-0.1251, 0.5193, -0.0018) / (0.1251, 0.5193, -0.0023) (mirrored left: (0.1251, 0.5193, -0.0018); off by 0.0005)
+    FLAG  capsule radius 0.0550 / 0.0550, height 0.4019 / 0.4022, direction 1 / 1, centre (-0.0105, -0.1999, -0.0173) / (0.0105, -0.1999, -0.0189) (mirrored left (0.0105, -0.1999, -0.0173))
+    FLAG  anchor (0.0000, 0.0000, 0.0000) / (0.0000, 0.0000, 0.0000) (mirrored left (0.0000, 0.0000, 0.0000)), connected anchor (-0.0337, -0.3562, -0.0213) / (0.0337, -0.3562, -0.0180) (mirrored left (0.0337, -0.3562, -0.0213))
+    ok    joint frame (rest pose, world): axis (-1.0000, 0.0000, 0.0000) / (-1.0000, 0.0000, 0.0000), secondary (0.0000, 1.0000, 0.0000) / (0.0000, 1.0000, 0.0000) -> identical
+          target rotation of a joint maps to the partner's as (x, y, z) -> (1.0000 x, -1.0000 y, -1.0000 z)
+    ok    axes driven (x, y, z) True, False, False / True, False, False; joint motion Limited, Locked, Locked / Limited, Locked, Locked
+    ok    angular x limits [0.0000, 140.0000] / [0.0000, 140.0000] -> identical (the mirror image needs: identical)
+    ok    angular y limit +-0.0000 / +-0.0000 -> identical (symmetric range, so also mirrored)
+    ok    angular z limit +-0.0000 / +-0.0000 -> identical (symmetric range, so also mirrored)
+    ok    action ranges (x low/high, y, z) [0.0000, 140.0000], +-0.0000, +-0.0000 / [0.0000, 140.0000], +-0.0000, +-0.0000; same as the joint limits: True
+    ok    slerp drive spring 40000.0000 / 40000.0000, damper 5000.0000 / 5000.0000, max force 20000.0000 / 20000.0000
+[LeftFoot / RightFoot]
+    ok    mass 5.0000 / 5.0000
+    FLAG  rest position (-0.1461, 0.1194, -0.0364) / (0.1461, 0.1194, -0.0400) (mirrored left: (0.1461, 0.1194, -0.0364); off by 0.0036)
+    FLAG  box size (0.1000, 0.0800, 0.2787) / (0.1000, 0.0800, 0.2825), centre (-0.0121, -0.0794, 0.0694) / (0.0121, -0.0794, 0.0712) (mirrored left (0.0121, -0.0794, 0.0694))
+    FLAG  anchor (0.0000, 0.0000, 0.0000) / (0.0000, 0.0000, 0.0000) (mirrored left (0.0000, 0.0000, 0.0000)), connected anchor (-0.0210, -0.3999, -0.0347) / (0.0210, -0.3999, -0.0377) (mirrored left (0.0210, -0.3999, -0.0347))
+    ok    joint frame (rest pose, world): axis (-1.0000, 0.0000, 0.0000) / (-1.0000, 0.0000, 0.0000), secondary (0.0000, 1.0000, 0.0000) / (0.0000, 1.0000, 0.0000) -> identical
+          target rotation of a joint maps to the partner's as (x, y, z) -> (1.0000 x, -1.0000 y, -1.0000 z)
+    ok    axes driven (x, y, z) True, False, True / True, False, True; joint motion Limited, Locked, Limited / Limited, Locked, Limited
+    ok    angular x limits [-30.0000, 50.0000] / [-30.0000, 50.0000] -> identical (the mirror image needs: identical)
+    ok    angular y limit +-0.0000 / +-0.0000 -> identical (symmetric range, so also mirrored)
+    ok    angular z limit +-25.0000 / +-25.0000 -> identical (symmetric range, so also mirrored)
+    ok    action ranges (x low/high, y, z) [-30.0000, 50.0000], +-0.0000, +-25.0000 / [-30.0000, 50.0000], +-0.0000, +-25.0000; same as the joint limits: True
+    ok    slerp drive spring 40000.0000 / 40000.0000, damper 5000.0000 / 5000.0000, max force 20000.0000 / 20000.0000
+[LeftUpperArm / RightUpperArm]
+    ok    mass 4.0000 / 4.0000
+    ok    rest position (-0.1920, 1.4259, -0.0283) / (0.1920, 1.4259, -0.0280) (mirrored left: (0.1920, 1.4259, -0.0283); off by 0.0003)
+    ok    capsule radius 0.0500 / 0.0500, height 0.2772 / 0.2773, direction 0 / 0, centre (-0.1383, -0.0057, -0.0070) / (0.1383, -0.0057, -0.0077) (mirrored left (0.1383, -0.0057, -0.0070))
+    ok    anchor (0.0000, 0.0000, 0.0000) / (0.0000, 0.0000, 0.0000) (mirrored left (0.0000, 0.0000, 0.0000)), connected anchor (-0.1920, 0.0942, -0.0321) / (0.1920, 0.0942, -0.0318) (mirrored left (0.1920, 0.0942, -0.0321))
+    ok    joint frame (rest pose, world): axis (-1.0000, 0.0000, 0.0000) / (-1.0000, 0.0000, 0.0000), secondary (0.0000, 1.0000, 0.0000) / (0.0000, 1.0000, 0.0000) -> identical
+          target rotation of a joint maps to the partner's as (x, y, z) -> (1.0000 x, -1.0000 y, -1.0000 z)
+    ok    axes driven (x, y, z) True, True, True / True, True, True; joint motion Limited, Limited, Limited / Limited, Limited, Limited
+    ok    angular x limits [-60.0000, 60.0000] / [-60.0000, 60.0000] -> identical (a symmetric range: also mirrored) (the mirror image needs: identical)
+    ok    angular y limit +-90.0000 / +-90.0000 -> identical (symmetric range, so also mirrored)
+    ok    angular z limit +-90.0000 / +-90.0000 -> identical (symmetric range, so also mirrored)
+    ok    action ranges (x low/high, y, z) [-60.0000, 60.0000], +-90.0000, +-90.0000 / [-60.0000, 60.0000], +-90.0000, +-90.0000; same as the joint limits: True
+    ok    slerp drive spring 40000.0000 / 40000.0000, damper 5000.0000 / 5000.0000, max force 20000.0000 / 20000.0000
+[LeftLowerArm / RightLowerArm]
+    ok    mass 5.0000 / 5.0000
+    ok    rest position (-0.4686, 1.4146, -0.0423) / (0.4686, 1.4146, -0.0433) (mirrored left: (0.4686, 1.4146, -0.0423); off by 0.0010)
+    FLAG  capsule radius 0.0400 / 0.0400, height 0.3926 / 0.3926, direction 0 / 0, centre (-0.1961, 0.0077, 0.0053) / (0.1960, 0.0077, 0.0071) (mirrored left (0.1961, 0.0077, 0.0053))
+    FLAG  anchor (0.0000, 0.0000, 0.0000) / (0.0000, 0.0000, 0.0000) (mirrored left (0.0000, 0.0000, 0.0000)), connected anchor (-0.2766, -0.0114, -0.0140) / (0.2766, -0.0114, -0.0153) (mirrored left (0.2766, -0.0114, -0.0140))
+    ok    joint frame (rest pose, world): axis (0.0000, -1.0000, 0.0000) / (0.0000, -1.0000, 0.0000), secondary (-1.0000, 0.0000, 0.0000) / (-1.0000, 0.0000, 0.0000) -> identical
+          target rotation of a joint maps to the partner's as (x, y, z) -> (-1.0000 x, 1.0000 y, -1.0000 z)
+    ok    axes driven (x, y, z) True, False, False / True, False, False; joint motion Limited, Locked, Locked / Limited, Locked, Locked
+    ok    angular x limits [0.0000, 140.0000] / [-140.0000, 0.0000] -> mirrored (the mirror image needs: mirrored)
+    ok    angular y limit +-0.0000 / +-0.0000 -> identical (symmetric range, so also mirrored)
+    ok    angular z limit +-0.0000 / +-0.0000 -> identical (symmetric range, so also mirrored)
+    ok    action ranges (x low/high, y, z) [0.0000, 140.0000], +-0.0000, +-0.0000 / [-140.0000, 0.0000], +-0.0000, +-0.0000; same as the joint limits: True
+    ok    slerp drive spring 40000.0000 / 40000.0000, damper 5000.0000 / 5000.0000, max force 20000.0000 / 20000.0000
+10 value(s) are not mirror images (FLAG lines).
+
+Rest positions mirrored (T-pose x symmetry), left minus mirrored right, metres:
+  Hips (own reflection): dx 0.000, dy 0.000, dz 0.000
+  Spine (own reflection): dx 0.000, dy 0.000, dz 0.000
+  Chest (own reflection): dx 0.000, dy 0.000, dz 0.000
+  Head (own reflection): dx 0.000, dy 0.000, dz 0.000
+  LeftUpperLeg / RightUpperLeg: dx 0.000, dy 0.000, dz 0.004
+  LeftLowerLeg / RightLowerLeg: dx 0.000, dy 0.000, dz 0.001
+  LeftFoot / RightFoot: dx 0.000, dy 0.000, dz 0.004
+  LeftUpperArm / RightUpperArm: dx 0.000, dy 0.000, dz 0.000
+  LeftLowerArm / RightLowerArm: dx 0.000, dy 0.000, dz 0.001
+
+
+Mirrored rollout: pass clip at t = 0.2 s, 50 physics steps (1 s), a new random action every 5 steps. Deviation = largest distance (cm) / rotation (deg) over the 14 parts.
+amplitude 0.0, seed 1:
+   0.1 s: mirrored 1.74 cm / 8.1 deg (worst: RightUpperLeg),  control 1.53 cm / 7.4 deg (worst: RightLowerArm)
+   0.2 s: mirrored 2.83 cm / 7.2 deg (worst: RightUpperLeg),  control 1.75 cm / 6.1 deg (worst: RightUpperLeg)
+   0.5 s: mirrored 3.46 cm / 6.4 deg (worst: RightUpperLeg),  control 3.24 cm / 7.7 deg (worst: LeftLowerArm)
+   1.0 s: mirrored 4.24 cm / 6.7 deg (worst: RightLowerArm),  control 7.64 cm / 14.9 deg (worst: LeftLowerArm)
+   fallen after 1 s: R True, L True, control True
+amplitude 0.0, seed 2:
+   0.1 s: mirrored 1.74 cm / 8.1 deg (worst: RightUpperLeg),  control 1.53 cm / 7.4 deg (worst: RightLowerArm)
+   0.2 s: mirrored 2.83 cm / 7.2 deg (worst: RightUpperLeg),  control 1.75 cm / 6.1 deg (worst: RightUpperLeg)
+   0.5 s: mirrored 3.46 cm / 6.4 deg (worst: RightUpperLeg),  control 3.24 cm / 7.7 deg (worst: LeftLowerArm)
+   1.0 s: mirrored 4.25 cm / 6.7 deg (worst: RightLowerArm),  control 7.64 cm / 14.9 deg (worst: LeftLowerArm)
+   fallen after 1 s: R True, L True, control True
+amplitude 0.0, seed 3:
+   0.1 s: mirrored 1.74 cm / 8.1 deg (worst: RightUpperLeg),  control 1.53 cm / 7.4 deg (worst: RightLowerArm)
+   0.2 s: mirrored 2.83 cm / 7.2 deg (worst: RightUpperLeg),  control 1.75 cm / 6.1 deg (worst: RightUpperLeg)
+   0.5 s: mirrored 3.46 cm / 6.4 deg (worst: RightUpperLeg),  control 3.24 cm / 7.7 deg (worst: LeftLowerArm)
+   1.0 s: mirrored 4.24 cm / 6.7 deg (worst: RightLowerArm),  control 7.64 cm / 14.9 deg (worst: LeftLowerArm)
+   fallen after 1 s: R True, L True, control True
+amplitude 0.3, seed 1:
+   0.1 s: mirrored 2.99 cm / 7.7 deg (worst: LeftLowerArm),  control 2.34 cm / 7.6 deg (worst: LeftLowerArm)
+   0.2 s: mirrored 4.26 cm / 7.5 deg (worst: LeftLowerArm),  control 2.10 cm / 4.9 deg (worst: LeftLowerArm)
+   0.5 s: mirrored 6.21 cm / 8.8 deg (worst: LeftLowerArm),  control 3.14 cm / 12.9 deg (worst: RightUpperLeg)
+   1.0 s: mirrored 7.56 cm / 6.5 deg (worst: LeftLowerArm),  control 16.64 cm / 18.4 deg (worst: LeftLowerArm)
+   fallen after 1 s: R True, L True, control True
+amplitude 0.3, seed 2:
+   0.1 s: mirrored 1.88 cm / 4.9 deg (worst: LeftLowerArm),  control 1.81 cm / 7.4 deg (worst: RightLowerLeg)
+   0.2 s: mirrored 3.97 cm / 7.8 deg (worst: LeftLowerArm),  control 2.61 cm / 9.0 deg (worst: RightUpperLeg)
+   0.5 s: mirrored 4.99 cm / 7.4 deg (worst: RightLowerArm),  control 5.79 cm / 9.9 deg (worst: LeftLowerArm)
+   1.0 s: mirrored 17.44 cm / 14.5 deg (worst: RightLowerArm),  control 13.86 cm / 15.3 deg (worst: LeftLowerArm)
+   fallen after 1 s: R True, L True, control True
+amplitude 0.3, seed 3:
+   0.1 s: mirrored 1.48 cm / 6.1 deg (worst: LeftFoot),  control 1.09 cm / 6.4 deg (worst: LeftLowerArm)
+   0.2 s: mirrored 2.57 cm / 6.4 deg (worst: RightLowerArm),  control 1.89 cm / 10.0 deg (worst: RightLowerLeg)
+   0.5 s: mirrored 3.64 cm / 8.2 deg (worst: RightUpperLeg),  control 3.87 cm / 9.7 deg (worst: LeftLowerLeg)
+   1.0 s: mirrored 3.76 cm / 11.2 deg (worst: RightUpperLeg),  control 17.17 cm / 15.1 deg (worst: LeftLowerArm)
+   fallen after 1 s: R True, L True, control True
+amplitude 1.0, seed 1:
+   0.1 s: mirrored 8.33 cm / 27.8 deg (worst: LeftFoot),  control 5.12 cm / 17.9 deg (worst: RightFoot)
+   0.2 s: mirrored 5.86 cm / 10.5 deg (worst: LeftLowerArm),  control 9.20 cm / 24.9 deg (worst: RightFoot)
+   0.5 s: mirrored 21.47 cm / 23.2 deg (worst: LeftFoot),  control 36.60 cm / 35.2 deg (worst: RightLowerArm)
+   1.0 s: mirrored 33.99 cm / 55.0 deg (worst: LeftFoot),  control 43.07 cm / 42.3 deg (worst: LeftLowerArm)
+   fallen after 1 s: R True, L True, control True
+amplitude 1.0, seed 2:
+   0.1 s: mirrored 2.27 cm / 7.8 deg (worst: LeftFoot),  control 1.91 cm / 6.2 deg (worst: LeftLowerLeg)
+   0.2 s: mirrored 4.34 cm / 19.4 deg (worst: LeftLowerArm),  control 5.33 cm / 16.0 deg (worst: LeftLowerArm)
+   0.5 s: mirrored 9.17 cm / 27.5 deg (worst: RightFoot),  control 20.45 cm / 41.0 deg (worst: LeftFoot)
+   1.0 s: mirrored 23.99 cm / 25.3 deg (worst: RightFoot),  control 48.90 cm / 53.7 deg (worst: RightLowerArm)
+   fallen after 1 s: R True, L True, control True
+amplitude 1.0, seed 3:
+   0.1 s: mirrored 5.65 cm / 12.5 deg (worst: RightUpperLeg),  control 5.46 cm / 22.2 deg (worst: LeftFoot)
+   0.2 s: mirrored 4.79 cm / 13.0 deg (worst: LeftFoot),  control 9.36 cm / 15.0 deg (worst: LeftFoot)
+   0.5 s: mirrored 7.78 cm / 15.9 deg (worst: RightUpperArm),  control 19.29 cm / 28.4 deg (worst: RightFoot)
+   1.0 s: mirrored 84.20 cm / 109.8 deg (worst: RightFoot),  control 64.59 cm / 57.0 deg (worst: LeftFoot)
+   fallen after 1 s: R True, L True, control True
+Mean over 9 runs, largest part deviation (cm), mirrored pair against control:
+   0.1 s: 3.09 against 2.48
+   0.2 s: 3.81 against 3.97
+   0.5 s: 7.07 against 10.98
+   1.0 s: 20.41 against 25.24

@@ -1,0 +1,26 @@
+{
+  "sample_count": 16,
+  "metrics": {
+    "reference_test_windows": {
+      "num_samples": 16,
+      "nearest_train_rms_mean": 1.7177456617355347,
+      "nearest_train_rms_min": 0.9877269268035889,
+      "pairwise_rms_mean": 2.4065747261047363,
+      "bone_length_deviation_m": 0.0012998003512620926,
+      "feet_below_ground_fraction": 0.0,
+      "low_foot_frame_pairs": 119,
+      "low_foot_horizontal_motion_m_per_frame": 0.013375029899179935
+    },
+    "experiments/generative/diffusion_long_seed1/generated_windows.npz": {
+      "num_samples": 16,
+      "nearest_train_rms_mean": 2.122058868408203,
+      "nearest_train_rms_min": 2.053938388824463,
+      "pairwise_rms_mean": 2.8677871227264404,
+      "bone_length_deviation_m": 0.2786749601364136,
+      "feet_below_ground_fraction": 0.15234375,
+      "low_foot_frame_pairs": 54,
+      "low_foot_horizontal_motion_m_per_frame": 0.5342397093772888
+    }
+  },
+  "limitations": "Diagnostic only. Training-reference distances, skeleton-proxy lengths, and low-foot motion are not physical realism, real contact, perceptual quality or memorization proofs. Test windows overlap within clips."
+}

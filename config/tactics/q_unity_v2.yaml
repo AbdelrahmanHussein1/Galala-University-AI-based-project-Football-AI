@@ -1,0 +1,20 @@
+# Tabular Q (state version 2, role bit) on the Unity-calibrated toy simulation (toy_env.UNITY_PHYSICS): walker 1.4 m/s, 72% of kicks strike the ball, weak and
+# inaccurate kicks, Hold = a 1 s wait, options up to 7 s. Measured in the real match (docs/MOTOR_SKILLS.md); the policy that is
+# deployed to Unity (export_unity.py) comes from this profile, because the idealised toy produced a policy that held 74% of the time.
+algo: q
+state_version: 2          # adds the nearest-to-ball role bit (192 bins)
+opponent: scripted
+episodes: 8000
+eval_every: 1000
+eval_matches: 60
+env:
+  match_seconds: 90
+  score_limit: 3
+  gamma: 0.99
+  profile: unity
+q:
+  alpha: 0.1
+  gamma: 0.99
+  eps0: 1.0
+  eps_decay: 0.998
+  eps_min: 0.02

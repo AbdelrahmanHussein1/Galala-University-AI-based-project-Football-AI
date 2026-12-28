@@ -1,0 +1,9 @@
+20261123-224929_training: 15601 drill episodes
+  episodes      0-  2000: success  10.4%   kicks/episode  0.19   own goals 18
+  episodes   2000-  4000: success  13.5%   kicks/episode  0.07   own goals 6
+  episodes   4000-  6000: success  24.4%   kicks/episode  0.02   own goals 2
+  episodes   6000-  8000: success  29.1%   kicks/episode  0.01   own goals 5
+  episodes   8000- 10000: success  33.0%   kicks/episode  0.00   own goals 0
+  episodes  10000- 12000: success  37.1%   kicks/episode  0.00   own goals 0
+  episodes  12000- 14000: success  31.8%   kicks/episode  0.00   own goals 1
+  episodes  14000- 15601: success  28.5%   kicks/episode  0.00   own goals 0

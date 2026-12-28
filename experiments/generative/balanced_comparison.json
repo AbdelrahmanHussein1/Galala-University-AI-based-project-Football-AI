@@ -1,0 +1,46 @@
+{
+  "sample_count": 16,
+  "metrics": {
+    "reference_test_windows": {
+      "num_samples": 16,
+      "nearest_train_rms_mean": 1.7177456617355347,
+      "nearest_train_rms_min": 0.9877269268035889,
+      "pairwise_rms_mean": 2.4065747261047363,
+      "bone_length_deviation_m": 0.0012998003512620926,
+      "feet_below_ground_fraction": 0.0,
+      "low_foot_frame_pairs": 119,
+      "low_foot_horizontal_motion_m_per_frame": 0.013375029899179935
+    },
+    "experiments/generative/vae_balanced_seed1/generated_windows.npz": {
+      "num_samples": 16,
+      "nearest_train_rms_mean": 0.6735955476760864,
+      "nearest_train_rms_min": 0.4669904410839081,
+      "pairwise_rms_mean": 0.5040850639343262,
+      "bone_length_deviation_m": 0.013222788460552692,
+      "feet_below_ground_fraction": 0.0,
+      "low_foot_frame_pairs": 14,
+      "low_foot_horizontal_motion_m_per_frame": 0.02787131443619728
+    },
+    "experiments/generative/gan_balanced_seed1/generated_windows.npz": {
+      "num_samples": 16,
+      "nearest_train_rms_mean": 0.6408435106277466,
+      "nearest_train_rms_min": 0.595190703868866,
+      "pairwise_rms_mean": 0.2505651116371155,
+      "bone_length_deviation_m": 0.04128754884004593,
+      "feet_below_ground_fraction": 0.0,
+      "low_foot_frame_pairs": 4,
+      "low_foot_horizontal_motion_m_per_frame": 0.02912895381450653
+    },
+    "experiments/generative/diffusion_balanced_seed1/generated_windows.npz": {
+      "num_samples": 16,
+      "nearest_train_rms_mean": 2.4614272117614746,
+      "nearest_train_rms_min": 2.409956216812134,
+      "pairwise_rms_mean": 3.2414698600769043,
+      "bone_length_deviation_m": 0.3547038435935974,
+      "feet_below_ground_fraction": 0.09375,
+      "low_foot_frame_pairs": 47,
+      "low_foot_horizontal_motion_m_per_frame": 0.6803188323974609
+    }
+  },
+  "limitations": "Diagnostic only. Training-reference distances, skeleton-proxy lengths, and low-foot motion are not physical realism, real contact, perceptual quality or memorization proofs. Test windows overlap within clips."
+}

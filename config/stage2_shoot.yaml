@@ -1,0 +1,40 @@
+# Curriculum stage 2: one player learns to score into an open goal from varied positions.
+# Gate (docs/CURRICULUM.md): at least 60% of held-out episodes score within 15 s.
+# Starts from the stage 1 policy:
+#   .venv\Scripts\mlagents-learn.exe config\stage2_shoot.yaml --run-id stage2_shoot_v3_seed1 --seed 1 --initialize-from stage1_approach_v4_seed1
+# Hyperparameters are the starting values from the project guide, section 10.
+behaviors:
+  Football:
+    trainer_type: ppo
+    hyperparameters:
+      batch_size: 1024
+      buffer_size: 10240
+      learning_rate: 0.0003
+      beta: 0.005
+      epsilon: 0.2
+      lambd: 0.95
+      num_epoch: 3
+      learning_rate_schedule: linear
+    network_settings:
+      normalize: false
+      hidden_units: 128
+      num_layers: 2
+    reward_signals:
+      extrinsic:
+        gamma: 0.99
+        strength: 1.0
+    keep_checkpoints: 10
+    checkpoint_interval: 100000
+    max_steps: 2000000
+    time_horizon: 128
+    summary_freq: 20000
+
+environment_parameters:
+  drill: 2.0              # 2 = Shoot
+  reward_approach: 0.5    # not used in this drill
+  reward_progress: 0.5    # potential-based: ball toward the goal. Guide: 0.02, which left stage 2 a sparse-reward task
+                          # (runs 1 and 2, docs/CURRICULUM.md). 0.5 = carrying the ball the whole pitch is worth half a goal.
+  reward_shot: 0.03       # shot on target (guide, section 8)
+  reward_miss: 0.01       # kick that finds no ball (guide, section 8)
+  reward_time: 0.0
+  shaping_gamma: 1.0      # 1 = plain difference. 0.99 paid idle players far from the ball (stage 1 run 1, docs/CURRICULUM.md)

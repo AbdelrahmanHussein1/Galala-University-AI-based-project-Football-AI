@@ -1,0 +1,56 @@
+.venv/
+ml-agents/
+results/
+__pycache__/
+UnityProject/Library/
+UnityProject/Temp/
+UnityProject/Logs/
+UnityProject/obj/
+UnityProject/Builds/
+
+# Local provenance, logs and recordings contain machine paths or Unity account details.
+/experiments/arena_archive/
+/experiments/arena_runs/
+UnityProject/UserSettings/
+UnityProject/Build/
+UnityProject/Builds/
+UnityProject/MemoryCaptures/
+UnityProject/Recordings/
+UnityProject/.vs/
+UnityProject/.utmp/
+UnityProject/*.csproj
+UnityProject/*.sln
+UnityProject/*.slnx
+UnityProject/*.suo
+UnityProject/*.user
+UnityProject/*.pidb
+UnityProject/*.booproj
+UnityProject/*.unityproj
+UnityProject/*.apk
+UnityProject/*.aab
+UnityProject/*.app
+UnityProject/crashlytics-build.properties
+UnityProject/sysinfo.txt
+UnityProject/Assets/ML-Agents/
+UnityProject/Assets/ML-Agents.meta
+training_logs/
+
+# Raw character downloads; the copies the project uses live in UnityProject/Assets/Characters (Git LFS)
+/Characters/
+
+# training screenshots saved by TrainingViewer (large, per machine)
+/training_snapshots/
+
+# Phase A tactical experiments: replay-buffer checkpoints are large (~37 MB each)
+experiments/tactics/**/checkpoint.pt
+experiments/tactics/run_all.log
+
+# raw real-match transition recordings (~5 MB per iteration); the trainer log, policies and reports are tracked
+experiments/tactics/real/**/data_*.jsonl
+
+# standalone demo build output (rebuild with unity build ... BuildDemo.Build)
+UnityProject/Builds/
+
+# Raw Mixamo files may not be redistributed (see UnityProject/Assets/Characters/README.md)
+UnityProject/Assets/Characters/**/*.fbx
+UnityProject/Assets/Characters/**/*.png

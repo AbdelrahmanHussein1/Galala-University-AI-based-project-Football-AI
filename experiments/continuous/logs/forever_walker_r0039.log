@@ -1,0 +1,39 @@
+Connected: Humanoid?team=0, 291 observations, 42 actions, 6 players
+Initialized from results\forever_walker_r0035\checkpoint.pt
+Step    50,025       14 s  episodes    23  reward 433.850  length  255.3  entropy   nan  std  nan  Motor/Switch survived 0.957  Motor/Imitation 0.339  Motor/Fell behind 0.000  Motor/Fell 1.000  Motor/Seconds 25.487  Motor/Turn error 27.250
+Step   100,024       31 s  episodes    97  reward 1097.024  length  584.5  entropy  0.33  std 0.43  Motor/Switch survived 0.995  Motor/Imitation 0.375  Motor/Fell behind 0.000  Motor/Fell 0.041  Motor/Seconds 58.449  Motor/Turn error 51.201
+Step   150,089       50 s  episodes    95  reward 1095.688  length  572.6  entropy  0.33  std 0.43  Motor/Switch survived 0.990  Motor/Imitation 0.380  Motor/Fell behind 0.000  Motor/Fell 0.073  Motor/Seconds 57.285  Motor/Turn error 50.345
+Step   200,086       68 s  episodes    99  reward 1070.959  length  563.5  entropy  0.33  std 0.43  Motor/Switch survived 0.972  Motor/Imitation 0.372  Motor/Fell behind 0.000  Motor/Fell 0.122  Motor/Seconds 56.311  Motor/Turn error 44.309
+Step   250,050       85 s  episodes   100  reward 1046.465  length  557.0  entropy  0.33  std 0.43  Motor/Switch survived 0.979  Motor/Imitation 0.370  Motor/Fell behind 0.000  Motor/Fell 0.139  Motor/Seconds 55.739  Motor/Turn error 47.410
+Saved checkpoint
+Step   300,038      102 s  episodes    92  reward 1085.347  length  575.2  entropy  0.33  std 0.43  Motor/Switch survived 0.987  Motor/Imitation 0.380  Motor/Fell behind 0.000  Motor/Fell 0.099  Motor/Seconds 57.492  Motor/Turn error 53.668
+Step   350,014      118 s  episodes    88  reward 1028.639  length  561.4  entropy  0.33  std 0.43  Motor/Switch survived 0.982  Motor/Imitation 0.371  Motor/Fell behind 0.000  Motor/Fell 0.112  Motor/Seconds 56.176  Motor/Turn error 49.884
+Step   400,054      135 s  episodes    56  reward 1011.623  length  542.1  entropy  0.33  std 0.43  Motor/Switch survived 0.972  Motor/Imitation 0.366  Motor/Fell behind 0.000  Motor/Fell 0.218  Motor/Seconds 54.097  Motor/Turn error 42.913
+Step   450,042      154 s  episodes    92  reward 1095.852  length  584.3  entropy  0.33  std 0.43  Motor/Switch survived 0.987  Motor/Imitation 0.376  Motor/Fell behind 0.000  Motor/Fell 0.054  Motor/Seconds 58.426  Motor/Turn error 53.014
+Step   500,095      172 s  episodes    91  reward 1052.574  length  570.1  entropy  0.33  std 0.43  Motor/Switch survived 0.974  Motor/Imitation 0.367  Motor/Fell behind 0.000  Motor/Fell 0.109  Motor/Seconds 57.035  Motor/Turn error 43.760
+Saved checkpoint
+Step   550,027      190 s  episodes   100  reward 1052.391  length  564.5  entropy  0.33  std 0.43  Motor/Switch survived 0.972  Motor/Imitation 0.373  Motor/Fell behind 0.000  Motor/Fell 0.141  Motor/Seconds 56.409  Motor/Turn error 48.568
+Step   600,092      205 s  episodes    95  reward 1038.458  length  545.9  entropy  0.33  std 0.43  Motor/Switch survived 0.952  Motor/Imitation 0.376  Motor/Fell behind 0.000  Motor/Fell 0.208  Motor/Seconds 54.640  Motor/Turn error 50.709
+Step   650,034      223 s  episodes    90  reward 1039.758  length  549.8  entropy  0.33  std 0.43  Motor/Switch survived 0.981  Motor/Imitation 0.377  Motor/Fell behind 0.000  Motor/Fell 0.144  Motor/Seconds 54.972  Motor/Turn error 49.139
+Step   700,011      239 s  episodes    87  reward 1060.109  length  574.8  entropy  0.33  std 0.43  Motor/Switch survived 0.980  Motor/Imitation 0.369  Motor/Fell behind 0.000  Motor/Fell 0.140  Motor/Seconds 57.442  Motor/Turn error 49.151
+Step   750,050      256 s  episodes    89  reward 1102.868  length  587.4  entropy  0.33  std 0.43  Motor/Switch survived 0.988  Motor/Imitation 0.378  Motor/Fell behind 0.000  Motor/Fell 0.056  Motor/Seconds 58.738  Motor/Turn error 53.119
+Saved checkpoint
+Step   800,075      273 s  episodes    71  reward 1057.791  length  567.5  entropy  0.33  std 0.43  Motor/Switch survived 0.987  Motor/Imitation 0.371  Motor/Fell behind 0.000  Motor/Fell 0.085  Motor/Seconds 56.747  Motor/Turn error 46.305
+Step   850,013      290 s  episodes    95  reward 1081.521  length  563.7  entropy  0.33  std 0.43  Motor/Switch survived 0.975  Motor/Imitation 0.375  Motor/Fell behind 0.000  Motor/Fell 0.116  Motor/Seconds 56.368  Motor/Turn error 45.349
+Step   900,047      306 s  episodes    93  reward 1054.924  length  570.3  entropy  0.33  std 0.43  Motor/Switch survived 0.978  Motor/Imitation 0.370  Motor/Fell behind 0.000  Motor/Fell 0.129  Motor/Seconds 57.023  Motor/Turn error 48.110
+Step   950,002      323 s  episodes    93  reward 1022.823  length  555.2  entropy  0.33  std 0.43  Motor/Switch survived 0.974  Motor/Imitation 0.367  Motor/Fell behind 0.000  Motor/Fell 0.140  Motor/Seconds 55.521  Motor/Turn error 47.178
+Step 1,000,077      340 s  episodes    86  reward 1105.109  length  580.7  entropy  0.33  std 0.43  Motor/Imitation 0.379  Motor/Fell behind 0.012  Motor/Fell 0.070  Motor/Seconds 58.070  Motor/Turn error 48.425  Motor/Switch survived 0.987
+Saved checkpoint
+Step 1,050,054      359 s  episodes    86  reward 1116.932  length  576.8  entropy  0.33  std 0.43  Motor/Imitation 0.388  Motor/Fell behind 0.000  Motor/Fell 0.093  Motor/Seconds 57.679  Motor/Turn error 53.982  Motor/Switch survived 0.982
+Step 1,100,091      376 s  episodes    91  reward 1102.346  length  580.8  entropy  0.33  std 0.43  Motor/Imitation 0.378  Motor/Fell behind 0.000  Motor/Fell 0.088  Motor/Seconds 58.084  Motor/Turn error 49.100  Motor/Switch survived 0.990
+Step 1,150,070      393 s  episodes    85  reward 993.157  length  543.2  entropy  0.33  std 0.43  Motor/Switch survived 0.969  Motor/Imitation 0.365  Motor/Fell behind 0.000  Motor/Fell 0.165  Motor/Seconds 54.317  Motor/Turn error 47.203
+Step 1,200,043      409 s  episodes    75  reward 1115.667  length  588.2  entropy  0.33  std 0.43  Motor/Switch survived 0.990  Motor/Imitation 0.376  Motor/Fell behind 0.000  Motor/Fell 0.067  Motor/Seconds 58.821  Motor/Turn error 45.366
+Step 1,250,057      427 s  episodes    98  reward 1036.961  length  553.5  entropy  0.33  std 0.43  Motor/Imitation 0.373  Motor/Fell behind 0.000  Motor/Fell 0.143  Motor/Seconds 55.345  Motor/Turn error 53.322  Motor/Switch survived 0.972
+Saved checkpoint
+Step 1,300,077      446 s  episodes    92  reward 1043.979  length  558.8  entropy  0.33  std 0.43  Motor/Switch survived 0.973  Motor/Imitation 0.373  Motor/Fell behind 0.000  Motor/Fell 0.130  Motor/Seconds 55.876  Motor/Turn error 49.131
+Step 1,350,069      463 s  episodes    88  reward 1078.017  length  566.9  entropy  0.33  std 0.43  Motor/Switch survived 0.984  Motor/Imitation 0.383  Motor/Fell behind 0.000  Motor/Fell 0.114  Motor/Seconds 56.690  Motor/Turn error 55.611
+Step 1,400,039      480 s  episodes    94  reward 1035.523  length  550.9  entropy  0.33  std 0.43  Motor/Switch survived 0.980  Motor/Imitation 0.378  Motor/Fell behind 0.000  Motor/Fell 0.149  Motor/Seconds 55.081  Motor/Turn error 50.003
+Step 1,450,089      494 s  episodes    94  reward 1013.950  length  549.4  entropy  0.33  std 0.43  Motor/Switch survived 0.967  Motor/Imitation 0.363  Motor/Fell behind 0.000  Motor/Fell 0.160  Motor/Seconds 54.928  Motor/Turn error 44.637
+Step 1,500,034      510 s  episodes    88  reward 1073.960  length  565.7  entropy  0.33  std 0.43  Motor/Switch survived 0.982  Motor/Imitation 0.382  Motor/Fell behind 0.000  Motor/Fell 0.114  Motor/Seconds 56.566  Motor/Turn error 51.695
+Saved checkpoint
+Saved checkpoint and Humanoid.onnx

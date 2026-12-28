@@ -1,0 +1,26 @@
+motion_dir: UnityProject/Assets/Characters/Footballer/Motions
+split:
+  train:
+  - Idle
+  - Walk
+  - Jog
+  validation:
+  - Stop
+  test:
+  - Pass
+  - Shot
+frame_rate: 30
+segments: 14
+window: 8
+stride: 4
+std_floor: 0.05
+timesteps: 100
+beta_start: 0.0001
+beta_end: 0.1
+clip_denoised: 3.0
+hidden_dim: 256
+time_dim: 32
+batch_size: 32
+learning_rate: 0.001
+epochs: 1000
+num_generated: 16

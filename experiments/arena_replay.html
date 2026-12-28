@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Match review • AI Football Arena</title>
+<style>body{background:#101e23;color:#f1faf8;font:16px system-ui;max-width:1120px;margin:3% auto;padding:0 2%}h1{letter-spacing:-1px}header,footer{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header{justify-content:space-between}canvas{width:100%;background:#126753;border-radius:10px;margin:14px 0}button,select,input{accent-color:#8ce5c8;font:inherit}button,select{border:0;padding:8px 14px;border-radius:5px;background:#b1f2d7}input[type=range]{flex:1}pre{color:#b1f2d7;line-height:1.6;white-space:pre-wrap}</style>
+<header><h1>Match review</h1><label>Load a replay <input type=file accept=".json" id=file></label><select id=games aria-label="Match"></select></header>
+<div id=score>Choose a recorded match file to begin.</div>
+<label><input type=checkbox id=overlay checked> Show current movement targets</label>
+<select id=jump aria-label="Review stationary ball sequences"></select>
+<canvas id=pitch width=1080 height=720></canvas>
+<footer><button id=toggle>Play</button><span id=clock>0 s</span><input id=seek type=range value=0 min=0 step=".1" aria-label="Match time"><select id=speed aria-label="Playback speed"><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></footer><pre id=debug></pre>
+<script>
+const $=id=>document.getElementById(id),ctx=$('pitch').getContext('2d');
+let replay,match,t=0,last=0,playing=false;
+$('file').onchange=async e=>{
+ replay=JSON.parse(await e.target.files[0].text());
+ $('games').replaceChildren(...replay.matches.map((m,i)=>new Option('Match '+(i+1),i)));
+ choose();
+};
+function choose(){match=replay.matches[$('games').selectedIndex];t=0;$('seek').max=match.frames.at(-replay.stride)/10;
+ const stops=[new Option('Review a stationary ball sequence','')];
+ const f=match.frames,s=replay.stride;
+ for(let i=0;i<f.length;){
+  let j=i+s;
+  while(j<f.length&&Math.hypot(f[j+1]-f[i+1],f[j+2]-f[i+2])<25)j+=s;
+  const span=(f[j-s]-f[i])/10;
+  if(span>=6)stops.push(new Option((f[i]/10).toFixed(1)+' s · ball still for '+span.toFixed(1)+' s',Math.max(0,f[i]/10-1)));
+  i=j;
+ }
+ $('jump').replaceChildren(...stops);draw()}
+$('jump').onchange=e=>{if(e.target.value!==''){t=+e.target.value;draw()}};
+$('games').onchange=choose;
+document.addEventListener('keydown',e=>{if(!match||['INPUT','SELECT','BUTTON'].includes(e.target.tagName))return;
+ if(e.code==='Space'){e.preventDefault();$('toggle').click()}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){t=Math.max(0,Math.min(+$('seek').max,t+(e.key==='ArrowRight'?5:-5)));draw()}
+});
+$('seek').oninput=e=>{t=Number(e.target.value);draw()};
+$('toggle').onclick=()=>{if(!match)return;if(t>=Number($('seek').max))t=0;playing=!playing;$('toggle').textContent=playing?'Pause':'Play'};
+$('overlay').onchange=()=>{if(match)draw()};
+function draw(){
+ const f=match.frames,s=replay.stride,k=Math.min(1000/(2*replay.halfLength),650/(2*replay.halfWidth));
+ let i=0;while(i+s<f.length&&f[i+s]<=10*t)i+=s;
+ ctx.clearRect(0,0,1080,720);ctx.save();ctx.translate(540,360);ctx.scale(k,k);
+ const a=replay.halfLength,b=replay.halfWidth;ctx.strokeStyle='#b6e4d0';ctx.lineWidth=.05;ctx.strokeRect(-a,-b,a*2,b*2);
+ ctx.beginPath();ctx.moveTo(0,-b);ctx.lineTo(0,b);ctx.stroke();ctx.beginPath();ctx.arc(0,0,2,0,7);ctx.stroke();
+ for(let side of [-1,1])ctx.strokeRect(a*side,-replay.goalWidth/2,side*.5,replay.goalWidth);
+ function dot(x,y,r,color){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#0a3128';ctx.stroke()}
+ const notes=(match.diagnostics||[]).filter(line=>parseFloat(line)<=t).slice(-4);
+ for(let j=0;j<replay.players;j++){
+ let n=i+3+4*j,x=f[n+1]/100,y=f[n]/100,h=f[n+2]*Math.PI/180;
+ const aim=notes[j]?.match(/-> ([-\d.]+),([-\d.]+)/);
+ if(aim&&$('overlay').checked&&t>1){
+  ctx.save();ctx.setLineDash([.12,.16]);ctx.lineWidth=.045;ctx.strokeStyle=replay.teams[j]?'#ffb6ab':'#c1e4dd';
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(+aim[2],+aim[1]);ctx.stroke();ctx.restore();
+ }
+ dot(x,y,f[n+3]===1?.24:.39,replay.teams[j]?'#ff635d':'white');
+ ctx.fillStyle='#0c3431';ctx.font='bold .36px system-ui';ctx.textAlign='center';ctx.fillText((j%2)+1,x,y+.12);
+ ctx.beginPath();ctx.moveTo(x+.36*Math.cos(h),y+.36*Math.sin(h));ctx.lineTo(x+.65*Math.cos(h),y+.65*Math.sin(h));ctx.stroke();
+ }
+ dot(f[i+2]/100,f[i+1]/100,.19,'#ffe072');ctx.restore();
+ let g=[0,0];for(let n=0;n<match.goals.length;n+=2)if(match.goals[n]<=10*t)g[match.goals[n+1]]++;
+ $('score').textContent='White  '+g[0]+'   –   '+g[1]+'  Red     ·     '+replay.models;
+ $('clock').textContent=t.toFixed(1)+' s';$('seek').value=t;
+ $('debug').textContent=notes.map((line,j)=>line.replace('Blue','White '+(j%2+1)).replace('Orange','Red '+(j%2+1))).join('\n')
+}
+function tick(now){if(playing){t=Math.min(Number($('seek').max),t+(now-last)/1000*Number($('speed').value));draw();if(t>=Number($('seek').max))$('toggle').click()}last=now;requestAnimationFrame(tick)}requestAnimationFrame(tick)
+</script></html>

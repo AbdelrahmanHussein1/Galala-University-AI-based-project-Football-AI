@@ -1,0 +1,18 @@
+{
+    "stage": "stage1_approach",
+    "runId": "stage1_approach_v3_seed1_300k",
+    "model": "Assets/Models/stage1_approach_v3_seed1_300k.onnx",
+    "episodes": 996,
+    "successes": 13,
+    "successRate": 0.01305220928043127,
+    "meanSecondsToSuccess": 6.6246562004089355,
+    "gate": 0.800000011920929,
+    "passed": false,
+    "arenas": 16,
+    "firstSeed": 900000000,
+    "lastSeed": 901500061,
+    "timeScale": 20.0,
+    "utc": "2026-11-23T16:03:07.9542837Z",
+    "unity": "6000.6.10f1",
+    "rule": "Reach the ball within 10 s, on held-out starts. Gate: at least 80% of episodes."
+}

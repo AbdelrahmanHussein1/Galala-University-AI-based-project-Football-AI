@@ -1,0 +1,43 @@
+ChooseKick evaluations: 3825
+-- primary reason (zone|reason): count
+  opp|distTooFar(>14): 79
+  opp|distTooShort(<3): 92
+  opp|gain<passGain: 1553
+  opp|laneBlocked: 98
+  opp|mateDown: 56
+  opp|PASS: 1183
+  opp|shotZone(within 12 m of goal): 764
+-- independent conditions among evaluations that got to the pass test
+  distOK: 2834
+  distTooFar: 79
+  distTooShort: 92
+  evaluated: 3005
+  gain<passGain: 1677
+  gainOK: 1328
+  laneBlocked: 159
+  laneOK: 2846
+-- teammate bearing vs goal direction (reason class|bucket): count
+  dist|30-60: 54
+  dist|60-90: 44
+  dist|90-135: 29
+  dist|ahead<30: 23
+  dist|behind>135: 21
+  gain|30-60: 141
+  gain|60-90: 694
+  gain|90-135: 419
+  gain|ahead<30: 5
+  gain|behind>135: 294
+  lane|30-60: 61
+  lane|ahead<30: 37
+  mateDown|-: 56
+  PASS|30-60: 844
+  PASS|60-90: 6
+  PASS|ahead<30: 333
+  shotZone(within 12 m of goal)|-: 764
+-- runs of pass plans
+  dropped(not attacker / held off): 13
+  dropped(plan changed to non-pass): 44
+  kicked: 23
+  open at end: 20
+  started: 100
+  seconds from first pass plan to strike: n 23, median 0.2, max 12.8

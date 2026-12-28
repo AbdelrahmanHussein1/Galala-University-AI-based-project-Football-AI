@@ -1,0 +1,40 @@
+# Walker round 4: learn the faster turning the match controller needs near the ball (docs/MOTOR_SKILLS.md, "Half-turns").
+# On the approach drill, turning with no pause between turns, a body-lag allowance of 60 degrees and 90 deg/s (instead of
+# 0.5 s, 30 degrees, 60 deg/s) raised the share of starts that reached a kick from 40% to 69%, with more falls (0.77 vs 0.35 to 0.52 per
+# attacker-minute): the walker was never trained to turn that fast. Fine-tune it in full matches (HumanoidMatchTrain.unity, four trainable
+# walkers, scripted brains) with those turn settings, from the shipped walker.
+#   .venv\Scripts\python.exe training\ppo_trainer.py config\motor_steer_turn.yaml --run-id motor_steer_turn_v1 --seed 1 --init results\motor_steer_seed4_s05\checkpoint.pt --time-scale 8
+# then press Play in HumanoidMatchTrain.unity.
+behaviors:
+  Humanoid:
+    trainer_type: ppo
+    hyperparameters:
+      batch_size: 2048
+      buffer_size: 20480
+      learning_rate: 0.00005
+      beta: 0.005
+      epsilon: 0.2
+      lambd: 0.95
+      num_epoch: 3
+      learning_rate_schedule: constant
+      ratio: per_dimension
+    network_settings:
+      normalize: true
+      hidden_units: 256
+      num_layers: 3
+    reward_signals:
+      extrinsic:
+        gamma: 0.995
+        strength: 1.0
+    max_steps: 1000000
+    time_horizon: 1000
+    summary_freq: 50000
+    checkpoint_interval: 250000
+
+environment_parameters:
+  motor_imitation: 0.7
+  motor_fall_penalty: 3.0
+  motor_match_pause: 0.0      # seconds between turns (match 0.5)
+  motor_match_settle: 60.0    # degrees the body may trail the command before the next turn (match 30)
+  motor_match_max_turn: 90.0
+  motor_match_turn_rate: 90.0 # degrees per second (match 60)
