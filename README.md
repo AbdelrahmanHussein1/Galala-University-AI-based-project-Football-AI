@@ -319,8 +319,8 @@ and the documents work without them.
 ### Install
 
 ```powershell
-git clone https://github.com/AbdelrahmanHussein1/Gala-University-AI-based-project-Football-AI.git
-cd Gala-University-AI-based-project-Football-AI
+git clone https://github.com/AbdelrahmanHussein1/Galala-University-AI-based-project-Football-AI.git
+cd Galala-University-AI-based-project-Football-AI
 
 # Python environment (installs ML-Agents 1.1.0 and PyTorch 2.6 with CUDA 12.4)
 py -3.10 -m venv .venv

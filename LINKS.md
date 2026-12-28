@@ -2,12 +2,11 @@
 
 AIE314 AI Based Programming, Fall 2026. Every resource below is one the project uses or cites.
 
-## Project repositories
+## Project repository
 
 | Repository | Notes |
 |---|---|
-| https://github.com/AbdelrahmanHussein1/Gala-University-AI-based-project-Football-AI | Public submission repository: cleaned source code, trained models, documentation, report and slides |
-| https://github.com/AbdelrahmanHussein1/ai-football-arena | Original development repository with the full history (private, access on request) |
+| https://github.com/AbdelrahmanHussein1/Galala-University-AI-based-project-Football-AI | Public submission repository: cleaned source code, trained models, documentation, report and slides |
 
 ## Data
 
